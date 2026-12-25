@@ -1,0 +1,13 @@
+node_modules/
+
+.env
+
+*.sqlite
+
+*.sqlite-shm
+
+*.sqlite-wal
+
+uploads/
+
+.DS_Store
