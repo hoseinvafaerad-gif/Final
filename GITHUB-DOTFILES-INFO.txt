@@ -1,0 +1,10 @@
+RAHKAR — IMPORTANT GITHUB FILES
+
+The three real dotfiles are already included at the repository root in this ZIP:
+- .gitignore
+- .node-version
+- .env.example
+
+Some iPhone file managers hide files whose names begin with a dot. If you cannot see them after extraction, do NOT rename these helper files into the repository. In GitHub, use Add file > Create new file and create each exact filename above at the repository root, then copy the matching content from the helper files below.
+
+SECURITY: Do NOT create or upload a real .env file to GitHub. It can contain private keys and passwords. Configure production values in Render > your service > Environment. .env.example is only a safe template with placeholders.

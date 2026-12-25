@@ -1,0 +1,6 @@
+node_modules/
+karrah.sqlite*
+private_uploads/
+.env
+
+rahkar.sqlite*

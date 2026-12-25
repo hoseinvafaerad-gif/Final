@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: rahkar-test
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_FILE
+        value: /tmp/karrah.sqlite
+      - key: UPLOAD_DIR
+        value: /tmp/private_uploads
+      - key: OTP_PEPPER
+        generateValue: true
+      - key: ADMIN_BOOTSTRAP_SECRET
+        generateValue: true
+      - key: ZARINPAL_SANDBOX
+        value: "true"

@@ -1,0 +1,21 @@
+# Server
+NODE_ENV=production
+PORT=3000
+PUBLIC_BASE_URL=https://your-domain.example
+DB_FILE=/var/data/karrah.sqlite
+UPLOAD_DIR=/var/data/private_uploads
+
+# Admin bootstrap (remove after first admin is created)
+ADMIN_BOOTSTRAP_SECRET=replace-with-a-long-random-one-time-secret
+
+# OTP / Kavenegar
+OTP_PEPPER=replace-with-a-long-random-secret
+KAVENEGAR_API_KEY=
+KAVENEGAR_OTP_TEMPLATE=
+
+# Zarinpal v4 payment
+ZARINPAL_MERCHANT_ID=
+ZARINPAL_SANDBOX=true
+# Optional overrides:
+# ZARINPAL_API_BASE=https://sandbox.zarinpal.com/pg/v4/payment
+# ZARINPAL_PAY_BASE=https://sandbox.zarinpal.com/pg/StartPay/
