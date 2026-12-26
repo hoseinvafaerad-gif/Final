@@ -193,7 +193,8 @@ app.get('/api/admin/suppliers/products/pending',auth,requireRole('admin'),(req,r
 app.post('/api/admin/suppliers/products/:id/verify',auth,requireRole('admin'),(req,res)=>{const status=req.body?.status;if(!['verified','rejected','documents_pending'].includes(status))return fail(res,400,'وضعیت اصالت کالا نامعتبر است');const r=run('UPDATE supplier_products SET product_auth_status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?',status,Number(req.params.id));if(!r.changes)return fail(res,404,'محصول پیدا نشد');run('INSERT INTO admin_audit(admin_user_id,action,target_type,target_id,details) VALUES(?,?,?,?,?)',req.user.userId,'verify_supplier_product','supplier_product',Number(req.params.id),JSON.stringify({status}));res.json({ok:true})});
 app.get('/api/health',(req,res)=>res.json({ok:true,service:'rahkar-api',time:new Date().toISOString()}));
 // Serve the main application explicitly at the root URL.
-app.get('/',(req,res)=>res.sendFile(path.join(__dirname,'public','index.html')));
+app.get('/',(req,res)=>{res.set('Cache-Control','no-store');res.sendFile(path.join(__dirname,'public','index.html'))});
+app.get('/sw.js',(req,res)=>{res.set('Cache-Control','no-cache');res.sendFile(path.join(__dirname,'public','sw.js'))});
 app.use(express.static(path.join(__dirname,'public'),{index:'index.html',maxAge:production?'1h':0}));
 app.use((err,req,res,next)=>{if(res.headersSent)return next(err);const msg=err instanceof multer.MulterError?'حجم یا تعداد فایل بیش از حد مجاز است':(err.message||'درخواست نامعتبر');res.status(400).json({error:msg})});
 const port=process.env.PORT||3000;app.listen(port,()=>console.log(`Rahkar API listening on ${port}`));
