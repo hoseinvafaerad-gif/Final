@@ -76,7 +76,16 @@ const skillGroups={
 };
 const skills=Object.values(skillGroups).flat();
 const skillsDr=skills.map(s=>({'نقاشی ساختمان':'رنگ‌مالی ساختمان','لوله‌کشی':'نلدوانی','نظافت':'پاک‌کاری','تعمیرات لوازم':'ترمیم وسایل'}[s]||s));
-let lang=localStorage.getItem('kr_lang')||'fa',me=JSON.parse(localStorage.getItem('kr_me')||'null');
+let lang='fa',me=null;
+try {
+  lang=localStorage.getItem('kr_lang')||'fa';
+  me=JSON.parse(localStorage.getItem('kr_me')||'null');
+} catch(e) {
+  localStorage.removeItem('kr_me');
+  localStorage.removeItem('kr_lang');
+  lang='fa';
+  me=null;
+}
 const api=async(path,opts={})=>{let r=await fetch('/api'+path,{...opts,headers:{'Content-Type':'application/json',...(me?.token?{Authorization:'Bearer '+me.token}:{}),...(opts.headers||{})}});if(!r.ok)throw new Error((await r.json().catch(()=>({error:'خطا'}))).error||'خطا');return r.json()};
 let workers=[],jobs=[];
 document.getElementById('lang').onclick=()=>{lang=lang==='fa'?'dr':'fa';localStorage.setItem('kr_lang',lang);localize()};
