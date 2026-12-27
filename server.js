@@ -67,7 +67,7 @@ const zarinApi=(process.env.ZARINPAL_API_BASE|| (zarinSandbox?'https://sandbox.z
 const zarinPay=(process.env.ZARINPAL_PAY_BASE|| (zarinSandbox?'https://sandbox.zarinpal.com/pg/StartPay/':'https://www.zarinpal.com/pg/StartPay/'));
 const otpDigest=(phone,code)=>crypto.createHmac('sha256',otpPepper).update(`${phone}:${code}`).digest('hex');
 async function sendIranPayamakOtp(phone,code){
- const key=process.env.IRANPAYAMAK_API_KEY;
+ const key=(process.env.IRANPAYAMAK_API_KEY||'').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').trim();
  if(!key)throw new Error('کلید ایران‌پیامک تنظیم نشده است');
  const r=await fetch('https://api.iranpayamak.com/ws/v1/sms/pattern',{
   method:'POST',
