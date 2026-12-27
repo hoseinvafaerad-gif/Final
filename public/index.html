@@ -533,7 +533,403 @@ function enterRole(role){
 document.getElementById('roleWorker').onclick=()=>enterRole('worker');
 document.getElementById('roleEmployer').onclick=()=>enterRole('employer');
 document.getElementById('roleSupplier').onclick=()=>enterRole('supplier');
+/* ===== تکمیل زبان دری افغانستان در راهکار ===== */
 
+Object.assign(T.dr,{
+  tag:'سامانه کاریابی و خدمات محلی',
+  install:'نصب برنامه',
+  login:'ورود / ثبت‌نام',
+  hero:'کار مناسب، فرد مناسب؛<br>در نزدیکی شما.',
+  sub:'خدمات محلی را پیدا کنید، فاصله را بسنجید و با نرخ پیشنهادی خود درخواست کار ثبت کنید.',
+  providers:'خدمات‌دهندگان',
+  find:'یافتن کارگر',
+  jobs:'درخواست‌های کاری',
+  dashboard:'حساب کاربری من',
+  join:'＋ پیوستن به‌عنوان کارگر',
+  post:'＋ ثبت درخواست کار',
+  search:'جست‌وجو: رنگ‌مال، جوشکار، باربری...',
+  allskills:'همه حرفه‌ها',
+  allcities:'همه شهرها',
+  clear:'پاک‌کردن',
+  workers:'کارگران ثبت‌شده',
+  activejobs:'درخواست‌های فعال',
+  serverstatus:'وضعیت اتصال به سرور',
+  joblist:'درخواست‌های ثبت‌شده',
+  myaccount:'حساب کاربری من',
+  editprofile:'تکمیل معلومات کارگر',
+  admin:'مدیریت و بررسی اسناد',
+  adminhint:'برای بررسی اسناد، شکایت‌ها و پرداخت‌ها وارد بخش مدیریت شوید.',
+  notice:'نسخه آزمایشی راهکار: برای فعال‌شدن پیامک و پرداخت واقعی، کلیدهای خدمات‌دهندگان باید در سرور تنظیم شوند.',
+  mobile:'شماره تیلفون',
+  workerrole:'کارگر',
+  authhint:'نخست کود یک‌بارمصرف را به شماره تیلفون خود بفرستید.',
+  workerform:'معلومات کارگر',
+  name:'نام و تخلص',
+  phone:'شماره تماس',
+  nationality:'تابعیت',
+  skill:'حرفه',
+  province:'ولایت',
+  city:'شهر',
+  area:'ناحیه / محل',
+  radius:'محدوده رفت‌وآمد',
+  origin:'محل تقریبی فعالیت',
+  gps:'ثبت موقعیت فعلی من',
+  privacy:'نشانی دقیق خانه به‌صورت عمومی نمایش داده نمی‌شود؛ تنها محدوده فعالیت نشان داده می‌شود.',
+  wage:'مزد پیشنهادی روزانه (تومان)',
+  experience:'پیشینه کاری',
+  idfile:'سند هویتی / اقامتی',
+  skillfile:'سند مهارت',
+  bio:'درباره خودتان',
+  docnotice:'اسناد تنها از راه اتصال مصون به سرور بارگذاری می‌شوند.',
+  save:'ذخیره معلومات',
+  jobform:'ثبت درخواست کار',
+  title:'عنوان کار',
+  address:'نشانی محل انجام کار',
+  pin:'موقعیت GPS (اختیاری)',
+  budget:'نرخ پیشنهادی کارفرما (تومان)',
+  time:'زمان انجام کار',
+  employer:'نام کارفرما',
+  description:'شرح کار',
+  addressprivacy:'نشانی دقیق پس از انتخاب کارگر در اختیار او گذاشته می‌شود.',
+  publish:'ثبت درخواست',
+  bidtitle:'فرستادن نرخ پیشنهادی',
+  offer:'نرخ پیشنهادی شما (تومان)',
+  send:'فرستادن پیشنهاد',
+  noWorkers:'هیچ کارگری پیدا نشد.',
+  noJobs:'تا هنوز هیچ درخواست کاری ثبت نشده است.',
+  outside:'بیرون از محدوده تعیین‌شده',
+  within:'در محدوده فعالیت',
+  distance:'فاصله مستقیم تقریبی',
+  apply:'فرستادن پیشنهاد',
+  chosen:'انتخاب‌شده',
+  pending:'در حال بررسی',
+  verified:'تأییدشده',
+  unverified:'تأییدنشده',
+  gpsFail:'موقعیت‌یابی انجام نشد؛ اجازه مرورگر را بررسی کنید.',
+  secure:'موقعیت‌یابی GPS تنها در HTTPS یا localhost کار می‌کند.',
+  saved:'معلومات ذخیره شد.',
+  outwarn:'این درخواست بیرون از محدوده رفت‌وآمد شماست. آیا با آگاهی از فاصله ادامه می‌دهید؟',
+  emptyaccount:'هنوز وارد حساب نشده‌اید.',
+  logged:'وارد حساب شده‌اید.',
+  nearby:'نزدیک شما',
+  noDistance:'برای محاسبه فاصله، مختصات کافی موجود نیست.',
+  price:'نرخ',
+  perday:'تومان در روز',
+  adminapi:'مدیریت اسناد و کاربران از راه API به حساب مدیر در سرور نیاز دارد.',
+  gpsSaved:'موقعیت ثبت شد',
+  iosInstall:'در آیفون: Safari را باز کنید، Share را بزنید و Add to Home Screen را انتخاب کنید',
+  devVersion:'نسخه آزمایشی',
+  jobformTitle:'ثبت درخواست کار',
+  jstep1:'مرحله ۱ از ۵ · انتخاب حرفه',
+  jstep2:'مرحله ۲ از ۵ · مقدار کار',
+  jstep3:'مرحله ۳ از ۵ · نرخ',
+  jstep4:'مرحله ۴ از ۵ · مسیر و محدوده کار',
+  jstep5:'مرحله ۵ از ۵ · شرایط کارگر موردنیاز',
+  iranian:'ایرانی',
+  afghan:'اتباع افغانستان',
+  otherNationality:'سایر',
+  daily:'روزانه',
+  hourly:'ساعتی',
+  projectBased:'پروژه‌ای',
+  negotiable:'توافقی',
+  fixedPrice:'نرخ ثابت',
+  dailyWage:'مزد روزانه',
+  contactPrivacy:'شماره تماس و نشانی دقیق تنها پس از توافق در دسترس دو طرف قرار می‌گیرد.',
+  portfolioPrivacy:'نمونه‌کارها و پیشینه کاری برای ارزیابی مهارت است.',
+  identityReviewNote:'اسناد شما محرمانه می‌ماند و برای تأیید نهایی توسط مدیریت بررسی می‌شود.',
+  homePrivacy:'نشانی دقیق خانه به‌صورت عمومی نمایش داده نمی‌شود.',
+  foreignOfficeNote:'اتباع باید برای تطبیق اصل اسناد و تأیید هویت حضوری به دفتر راهکار مراجعه کنند.',
+  foreignOfficeAfterSubmit:'اسناد ثبت شد. برای تطبیق اصل اسناد و تأیید نهایی باید حضوری به دفتر راهکار مراجعه کنید.',
+  officeVisitConfirm:'آیا این کارگر تبعه حضوری به دفتر مراجعه کرده و اصل اسنادش بررسی شده است؟',
+  iranianAndForeign:'ایرانی و اتباع دارای مجوز',
+  onlyIranian:'فقط ایرانی',
+  workerformTitle:'ساخت پروفایل کارگر',
+  wstep1:'مرحله ۱ از ۶ · انتخاب حرفه',
+  wstep2:'مرحله ۲ از ۶ · پیشینه و توان کاری',
+  wstep3:'مرحله ۳ از ۶ · مزد',
+  wstep4:'مرحله ۴ از ۶ · محدوده فعالیت',
+  wstep5:'مرحله ۵ از ۶ · رزومه و اسناد کاری',
+  wstep6:'مرحله ۶ از ۶ · تابعیت و تأیید هویت',
+  primaryProfession:'حرفه اصلی شما',
+  otherSkills:'مهارت‌های دیگر',
+  otherSkillsHint:'برای نمونه گچ‌کاری، کاشی‌کاری یا نصب کناف...',
+  capacityAmount:'مقدار کاری که توان انجام آن را دارید',
+  unit:'واحد',
+  wageAmount:'مزد پیشنهادی (تومان)',
+  wageType:'نوع مزد',
+  workAmount:'مقدار کار',
+  pricingMethod:'روش تعیین نرخ',
+  neededProfession:'به چه کارگری نیاز دارید؟',
+  shortJobTitle:'عنوان کوتاه کار',
+  shortJobHint:'برای نمونه رنگ‌مالی خانه',
+  startTime:'زمان آغاز / انجام کار',
+  extraDetails:'توضیحات بیشتر',
+  workAddress:'نشانی یا محدوده محل کار',
+  areaRadius:'محدوده پیرامون نقطه (کیلومتر)',
+  mapLocation:'انتخاب موقعیت روی نقشه',
+  eligibleWorkers:'چه کسانی می‌توانند پیشنهاد بفرستند؟',
+  resume:'رزومه یا پیشینه کاری',
+  portfolio:'نمونه‌کار و عکس پروژه‌ها',
+  previousEmployer:'شماره تماس کارفرمای پیشین',
+  personalPhoto:'عکس پرسنلی',
+  documentConsent:'تأیید می‌کنم اسناد از خودم است و معلومات درست می‌باشد.',
+  previousStep:'مرحله پیش',
+  nextStep:'مرحله بعد',
+  submitProfile:'ثبت معلومات',
+  publishJob:'ثبت و نشر درخواست کار',
+  chooseMap:'انتخاب روی نقشه'
+});
+
+/* اصطلاحات حرفه‌ای دری افغانستان */
+const rahkarDariSkills={
+'کارگر ساده':'کارگر ساده',
+'کمک‌کار ساختمانی':'کمک‌کار ساختمانی',
+'سرکارگر':'سرگروه کار',
+'اکیپ اجرایی':'گروه اجرایی',
+'خاک‌برداری':'خاک‌برداری',
+'گودبرداری':'گودبرداری',
+'تخریب ساختمان':'تخریب ساختمان',
+'حمل نخاله':'انتقال نخاله',
+'زیرسازی':'آماده‌سازی زمین',
+'آرماتوربندی':'آرماتوربندی',
+'قالب‌بندی':'قالب‌بندی',
+'بتن‌ریزی':'کانکریت‌ریزی',
+'اسکلت فلزی':'سازه فلزی',
+'جوشکاری':'جوشکاری',
+'بنایی':'بنایی',
+'دیوارچینی':'دیوارچینی',
+'بلوک‌چینی':'بلوک‌چینی',
+'سقف تیرچه‌بلوک':'سقف تیرچه‌بلوک',
+'سیمان‌کاری':'سیمان‌کاری',
+'گچ‌کاری':'گچ‌کاری',
+'کاشی‌کاری':'کاشی‌کاری',
+'سرامیک‌کاری':'سرامیک‌کاری',
+'سنگ‌کاری':'سنگ‌کاری',
+'نقاشی ساختمان':'رنگ‌مالی ساختمان',
+'سنگ‌نمای ساختمان':'سنگ‌کاری نما',
+'آجرنما':'آجرنما',
+'داربست‌بندی':'نصب داربست',
+'راپل‌کاری':'کار در ارتفاع با طناب',
+'ایزوگام':'عایق‌کاری ایزوگام',
+'قیرگونی':'قیرگونی',
+'لوله‌کشی':'نلدوانی',
+'برق‌کاری':'برق‌کاری',
+'گازکشی':'لوله‌کشی گاز',
+'تهویه و کولر':'تهویه و کولر',
+'نصب آسانسور':'نصب آسانسور',
+'کناف‌کاری':'کناف‌کاری',
+'سقف کاذب':'سقف کاذب',
+'کابینت‌سازی':'ساخت کابینت',
+'نجاری':'نجاری',
+'در و پنجره':'دروازه و کلکین',
+'کف‌پوش':'کف‌پوش',
+'باربری':'باربری',
+'نظافت':'پاک‌کاری',
+'تعمیرات لوازم':'ترمیم وسایل',
+'باغبانی':'باغبانی',
+'آشپزی':'آشپزی'
+};
+
+const rahkarDariGroups={
+'نیروی انسانی و اکیپ':'نیروی انسانی و گروه کاری',
+'عمران و عملیات خاکی':'کارهای عمرانی و خاک‌برداری',
+'اسکلت و سازه':'اسکلت و سازه',
+'سفت‌کاری':'کارهای سفت‌کاری',
+'نازک‌کاری':'کارهای نازک‌کاری',
+'نما و عایق‌کاری':'نمای ساختمان و عایق‌کاری',
+'تأسیسات ساختمان':'تأسیسات ساختمان',
+'تکمیل و دکوراسیون':'تکمیل و دکوراسیون',
+'خدمات دیگر':'خدمات دیگر'
+};
+
+const rahkarDariUnits={
+'نفر':'نفر','روز':'روز','ساعت':'ساعت','نفر-روز':'نفر-روز',
+'ماه':'ماه','اکیپ':'گروه کاری','پروژه':'پروژه',
+'مترمکعب':'متر مکعب','مترمربع':'متر مربع',
+'سرویس':'سرویس','تن':'تُن','کیلوگرم':'کیلوگرام',
+'مترطول':'متر طول','نقطه':'نقطه','واحد':'واحد',
+'دستگاه':'دستگاه','طبقه':'طبقه','رول':'رول',
+'قطعه':'قطعه','عدد':'عدد','وعده':'وعده','توافقی':'توافقی'
+};
+
+const rahkarDariPhrases={
+'تأمین‌کننده':'عرضه‌کننده',
+'تأمین‌کنندگان':'عرضه‌کنندگان',
+'مصالح ساختمانی':'مواد ساختمانی',
+'سیمان':'سمنت',
+'میلگرد':'سیخ گول',
+'آجر':'خشت',
+'شن و ماسه':'ریگ و جغل',
+'لوله و اتصالات':'نل و اتصالات',
+'درب و پنجره':'دروازه و کلکین',
+'دیگر':'سایر',
+'برای شروع، نقش خود را انتخاب کنید':'برای آغاز، نقش خود را انتخاب کنید',
+'موقعیت من':'موقعیت فعلی من',
+'انتخاب روی نقشه':'انتخاب موقعیت روی نقشه',
+'پیام‌رسانی':'پیام‌فرستی',
+'تکمیل سفارش':'تکمیل درخواست',
+'ثبت امتیاز':'ثبت ارزیابی',
+'افزودن به مقایسه':'افزودن برای مقایسه',
+'مقایسه پیشنهادها':'مقایسه نرخ‌ها',
+'محصولی با این مشخصات پیدا نشد.':'هیچ کالایی با این مشخصات پیدا نشد.',
+'اصالت کالا تأییدشده':'اصالت کالا تأیید شده',
+'اصالت کالا تأییدنشده':'اصالت کالا تأیید نشده',
+'در انتظار بررسی':'در حال بررسی',
+'موجودی محدود':'موجودی کم',
+'استعلام قیمت':'درخواست نرخ',
+'بدون برند':'بدون نشان تجارتی',
+'آخرین بروزرسانی قیمت':'آخرین به‌روزرسانی نرخ',
+'فاکتور قابل ارائه':'ارائه فاکتور ممکن است',
+'بدون تضمین فاکتور':'بدون تضمین فاکتور',
+'پاک‌کردن مقایسه':'پاک‌کردن مقایسه',
+'همه دسته‌ها':'همه بخش‌ها',
+'انتخاب دسته':'انتخاب بخش',
+'دریافت فهرست تأمین‌کنندگان ناموفق بود. اتصال سرور را بررسی کنید.':'گرفتن فهرست عرضه‌کنندگان انجام نشد. اتصال سرور را بررسی کنید.',
+'ناموجود':'موجود نیست',
+'موجود':'موجود',
+'تحویل':'تحویل',
+'حداقل سفارش':'حداقل مقدار سفارش',
+'امتیاز':'ارزیابی',
+'ثبت شکایت':'ثبت شکایت',
+'ثبت سفارش':'ثبت درخواست',
+'پیدا کردن نیرو':'یافتن کارگر',
+'درخواست‌های کار':'درخواست‌های کاری'
+};
+
+const rahkarDariForward={
+...rahkarDariSkills,
+...rahkarDariGroups,
+...rahkarDariUnits,
+...rahkarDariPhrases
+};
+
+const rahkarDariReverse=Object.fromEntries(
+  Object.entries(rahkarDariForward).map(([fa,dr])=>[dr,fa])
+);
+
+Object.keys(T.dr).forEach(k=>{
+  if(T.dr[k]&&T.fa[k]&&T.dr[k]!==T.fa[k]){
+    rahkarDariReverse[T.dr[k]]=T.fa[k];
+  }
+});
+
+const rahkarDariPartial={
+  'امتیاز ':'ارزیابی ',
+  'اصالت تأمین‌کننده:':'اصالت عرضه‌کننده:',
+  'هویت و کسب‌وکار تأییدشده':'هویت و تجارت تأییدشده',
+  'آخرین بروزرسانی قیمت:':'آخرین به‌روزرسانی نرخ:',
+  'شعاع ':'محدوده '
+};
+
+const rahkarDariPartialReverse=Object.fromEntries(
+  Object.entries(rahkarDariPartial).map(([fa,dr])=>[dr,fa])
+);
+
+function rahkarDariTranslateTree(root=document.body){
+  if(!root)return;
+
+  const map=lang==='dr'?rahkarDariForward:rahkarDariReverse;
+  const partial=lang==='dr'?rahkarDariPartial:rahkarDariPartialReverse;
+
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let node;
+
+  while((node=walker.nextNode())){
+    const p=node.parentElement;
+    if(!p||/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/i.test(p.tagName))continue;
+
+    const raw=node.nodeValue;
+    const trimmed=raw.trim();
+    if(!trimmed)continue;
+
+    let translated=map[trimmed];
+
+    if(translated){
+      node.nodeValue=raw.replace(trimmed,translated);
+    }else if(p.closest('#supplierResults,#supplierCompare,#jobCards,#workerCards')){
+      let value=node.nodeValue;
+      for(const [from,to] of Object.entries(partial)){
+        value=value.split(from).join(to);
+      }
+      node.nodeValue=value;
+    }
+  }
+
+  root.querySelectorAll('option').forEach(o=>{
+    const v=o.value;
+    const txt=o.textContent.trim();
+
+    if(lang==='dr'){
+      if(rahkarDariSkills[v])o.textContent=rahkarDariSkills[v];
+      else if(rahkarDariUnits[v])o.textContent=rahkarDariUnits[v];
+      else if(rahkarDariPhrases[txt])o.textContent=rahkarDariPhrases[txt];
+    }
+  });
+
+  root.querySelectorAll('optgroup[label]').forEach(g=>{
+    if(lang==='dr'){
+      g.label=rahkarDariGroups[g.label]||g.label;
+    }else{
+      g.label=rahkarDariReverse[g.label]||g.label;
+    }
+  });
+}
+
+/* هماهنگ‌سازی ترجمه با بازسازی بخش‌های سایت */
+const rahkarOriginalLocalize=localize;
+
+localize=function(...args){
+  const result=rahkarOriginalLocalize.apply(this,args);
+  document.documentElement.lang=lang==='dr'?'prs-AF':'fa-IR';
+  document.documentElement.dir='rtl';
+  document.documentElement.dataset.locale=lang==='dr'?'fa-AF':'fa-IR';
+  rahkarDariTranslateTree();
+  return result;
+};
+
+const rahkarOriginalRender=render;
+
+render=function(...args){
+  const result=rahkarOriginalRender.apply(this,args);
+  rahkarDariTranslateTree();
+  return result;
+};
+
+const rahkarOriginalSyncWorkUnits=syncWorkUnits;
+
+syncWorkUnits=function(...args){
+  const result=rahkarOriginalSyncWorkUnits.apply(this,args);
+  rahkarDariTranslateTree();
+  return result;
+};
+
+const rahkarOriginalLoadSuppliers=loadSuppliers;
+
+loadSuppliers=async function(...args){
+  const result=await rahkarOriginalLoadSuppliers.apply(this,args);
+  rahkarDariTranslateTree();
+  return result;
+};
+
+const rahkarOriginalAlert=window.alert.bind(window);
+
+window.alert=function(message){
+  if(lang==='dr'&&typeof message==='string'){
+    message=rahkarDariPhrases[message]||message;
+  }
+  return rahkarOriginalAlert(message);
+};
+
+const rahkarOriginalConfirm=window.confirm.bind(window);
+
+window.confirm=function(message){
+  if(lang==='dr'&&typeof message==='string'){
+    message=rahkarDariPhrases[message]||message;
+  }
+  return rahkarOriginalConfirm(message);
+};
+
+/* ===== پایان تکمیل زبان دری ===== */
 localize();load();initSupplierUI();
 </script>
 </body>
