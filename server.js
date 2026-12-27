@@ -69,36 +69,14 @@ const otpDigest=(phone,code)=>crypto.createHmac('sha256',otpPepper).update(`${ph
 async function sendIranPayamakOtp(phone,code){
  const key=process.env.IRANPAYAMAK_API_KEY;
  if(!key)throw new Error('کلید ایران‌پیامک تنظیم نشده است');
-
  const r=await fetch('https://api.iranpayamak.com/ws/v1/sms/pattern',{
   method:'POST',
-  headers:{
-   'Content-Type':'application/json',
-   'Api-Key':key
-  },
-  body:JSON.stringify({
-   code:'7kFCqkl0CS',
-   attributes:{var1:String(code)},
-   recipient:phone,
-   line_number:'90008361',
-   number_format:'english'
-  }),
+  headers:{'Content-Type':'application/json','Api-Key':key},
+  body:JSON.stringify({code:'7kFCqkl0CS',attributes:{var1:String(code)},recipient:phone,line_number:'90008361',number_format:'english'}),
   signal:AbortSignal.timeout(15000)
  });
-
  const data=await r.text();
- if(!r.ok){
-  console.error('IranPayamak error:',r.status,data);
-  throw new Error('ارسال پیامک توسط ایران‌پیامک تأیید نشد');
- }
-}{
- const key=process.env.KAVENEGAR_API_KEY,template=process.env.KAVENEGAR_OTP_TEMPLATE;
- if(!key||!template)throw new Error('درگاه پیامک تنظیم نشده است');
- const url=new URL(`https://api.kavenegar.com/v1/${encodeURIComponent(key)}/verify/lookup.json`);
- url.searchParams.set('receptor',phone);url.searchParams.set('token',code);url.searchParams.set('template',template);
- const r=await fetch(url,{signal:AbortSignal.timeout(12000)});const data=await r.json();
- const status=Number(data?.return?.status);
- if(!r.ok||status!==200||!Array.isArray(data?.entries)||data.entries.length===0)throw new Error('ارسال پیامک توسط ارائه‌دهنده تأیید نشد');
+ if(!r.ok){console.error('IranPayamak error:',r.status,data);throw new Error('ارسال پیامک توسط ایران‌پیامک تأیید نشد');}
 }
 const otpIpLimiter=rateLimit({windowMs:15*60*1000,max:10,standardHeaders:true,legacyHeaders:false,message:{error:'درخواست‌های ورود از این اتصال بیش از حد مجاز است'}});
 app.post('/api/auth/request-otp',otpIpLimiter,async(req,res)=>{
@@ -115,17 +93,14 @@ app.post('/api/auth/request-otp',otpIpLimiter,async(req,res)=>{
   if(recent.last&&now-recent.last<60000)return fail(res,429,'برای ارسال کد جدید یک دقیقه صبر کنید');
   const code=String(crypto.randomInt(100000,1000000));
   if(production){
- if(!process.env.IRANPAYAMAK_API_KEY||!process.env.OTP_PEPPER)return fail(res,503,'تنظیمات پیامک و OTP کامل نیست');
- await sendIranPayamakOtp(phone,code);
-} else if(process.env.IRANPAYAMAK_API_KEY) {
- await sendIranPayamakOtp(phone,code);
-}{
-   if(!process.env.KAVENEGAR_API_KEY||!process.env.KAVENEGAR_OTP_TEMPLATE||!process.env.OTP_PEPPER)return fail(res,503,'تنظیمات پیامک و OTP کامل نیست');
-   await sendKavenegarOtp(phone,code);
-  } else if(process.env.KAVENEGAR_API_KEY&&process.env.KAVENEGAR_OTP_TEMPLATE) await sendKavenegarOtp(phone,code);
+   if(!process.env.IRANPAYAMAK_API_KEY||!process.env.OTP_PEPPER)return fail(res,503,'تنظیمات پیامک و OTP کامل نیست');
+   await sendIranPayamakOtp(phone,code);
+  } else if(process.env.IRANPAYAMAK_API_KEY) {
+   await sendIranPayamakOtp(phone,code);
+  }
   run('UPDATE otp_challenges SET consumed=1 WHERE phone=? AND consumed=0',phone);
   run('INSERT INTO otp_challenges(phone,role,code_hash,expires_at,last_sent_at) VALUES(?,?,?,?,?)',phone,role,otpDigest(phone,code),now+5*60*1000,now);
-  res.json({ok:true,expiresIn:300,...(!production&&!process.env.KAVENEGAR_API_KEY?{developmentCode:code}: {})});
+  res.json({ok:true,expiresIn:300,...(!production&&!process.env.IRANPAYAMAK_API_KEY?{developmentCode:code}: {})});
  }catch(e){console.error('OTP request failed:',e.message);return fail(res,502,'ارسال کد ورود ناموفق بود؛ تنظیمات سرویس پیامک را بررسی کنید')}
 });
 const otpVerifyLimiter=rateLimit({windowMs:15*60*1000,max:20,standardHeaders:true,legacyHeaders:false,message:{error:'تعداد تلاش‌های ورود بیش از حد مجاز است'}});
