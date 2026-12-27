@@ -115,6 +115,11 @@ app.post('/api/auth/request-otp',otpIpLimiter,async(req,res)=>{
   if(recent.last&&now-recent.last<60000)return fail(res,429,'برای ارسال کد جدید یک دقیقه صبر کنید');
   const code=String(crypto.randomInt(100000,1000000));
   if(production){
+ if(!process.env.IRANPAYAMAK_API_KEY||!process.env.OTP_PEPPER)return fail(res,503,'تنظیمات پیامک و OTP کامل نیست');
+ await sendIranPayamakOtp(phone,code);
+} else if(process.env.IRANPAYAMAK_API_KEY) {
+ await sendIranPayamakOtp(phone,code);
+}{
    if(!process.env.KAVENEGAR_API_KEY||!process.env.KAVENEGAR_OTP_TEMPLATE||!process.env.OTP_PEPPER)return fail(res,503,'تنظیمات پیامک و OTP کامل نیست');
    await sendKavenegarOtp(phone,code);
   } else if(process.env.KAVENEGAR_API_KEY&&process.env.KAVENEGAR_OTP_TEMPLATE) await sendKavenegarOtp(phone,code);
