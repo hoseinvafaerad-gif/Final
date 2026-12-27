@@ -66,7 +66,32 @@ const zarinSandbox=process.env.ZARINPAL_SANDBOX==='true';
 const zarinApi=(process.env.ZARINPAL_API_BASE|| (zarinSandbox?'https://sandbox.zarinpal.com/pg/v4/payment':'https://api.zarinpal.com/pg/v4/payment')).replace(/\/$/,'');
 const zarinPay=(process.env.ZARINPAL_PAY_BASE|| (zarinSandbox?'https://sandbox.zarinpal.com/pg/StartPay/':'https://www.zarinpal.com/pg/StartPay/'));
 const otpDigest=(phone,code)=>crypto.createHmac('sha256',otpPepper).update(`${phone}:${code}`).digest('hex');
-async function sendKavenegarOtp(phone,code){
+async function sendIranPayamakOtp(phone,code){
+ const key=process.env.IRANPAYAMAK_API_KEY;
+ if(!key)throw new Error('کلید ایران‌پیامک تنظیم نشده است');
+
+ const r=await fetch('https://api.iranpayamak.com/ws/v1/sms/pattern',{
+  method:'POST',
+  headers:{
+   'Content-Type':'application/json',
+   'Api-Key':key
+  },
+  body:JSON.stringify({
+   code:'7kFCqkl0CS',
+   attributes:{var1:String(code)},
+   recipient:phone,
+   line_number:'90008361',
+   number_format:'english'
+  }),
+  signal:AbortSignal.timeout(15000)
+ });
+
+ const data=await r.text();
+ if(!r.ok){
+  console.error('IranPayamak error:',r.status,data);
+  throw new Error('ارسال پیامک توسط ایران‌پیامک تأیید نشد');
+ }
+}{
  const key=process.env.KAVENEGAR_API_KEY,template=process.env.KAVENEGAR_OTP_TEMPLATE;
  if(!key||!template)throw new Error('درگاه پیامک تنظیم نشده است');
  const url=new URL(`https://api.kavenegar.com/v1/${encodeURIComponent(key)}/verify/lookup.json`);
