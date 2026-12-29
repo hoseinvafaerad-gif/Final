@@ -4,76 +4,355 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1769c2"><meta name="description" content="راهکار؛ سامانه هوشمند کاریابی و خدمات محلی">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
-<title>راهکار | کاریابی، خدمات و تأمین مصالح</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<title>راهکار | کاریابی، خدمات و تأمین مصالح</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<style>
+/* ===== طراحی جدید صفحه اول راهکار ===== */
+:root{
+  --g:#1769c2;
+  --dark:#123f73;
+  --bg:#fff;
+  --ink:#183653;
+  --muted:#8190a0;
+  --line:#e9eef4;
+  --shadow:0 12px 35px rgba(20,55,90,.08);
+}
+
+body{
+  background:#fff;
+  color:var(--ink);
+}
+
+header{
+  background:#fff;
+  color:var(--ink);
+  padding:15px 0;
+  border-bottom:1px solid #edf1f5;
+}
+
+.brand{color:#183653}
+.logo{
+  background:#1769c2;
+  color:#fff;
+  border-radius:50%;
+}
+.tag{color:#8b9aaa}
+.top button{
+  background:#fff;
+  color:#315d88;
+  border:1px solid #e4ebf2;
+  border-radius:30px;
+}
+.hero{display:none!important}
+
+.role-landing{
+  min-height:calc(100dvh - 90px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:35px 18px 65px;
+  background:#fff;
+}
+
+.role-stage{
+  position:relative;
+  width:min(760px,100%);
+  min-height:440px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(20px,7vw,75px);
+}
+
+.role-circle{
+  width:clamp(145px,22vw,205px);
+  aspect-ratio:1;
+  border:1px solid #e4edf6;
+  border-radius:50%;
+  background:#fff;
+  color:#183f65;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  box-shadow:0 12px 38px rgba(24,63,101,.07);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  font-family:inherit;
+  font-size:19px;
+  font-weight:800;
+}
+
+.role-circle:hover{
+  transform:translateY(-6px);
+  border-color:#1769c2;
+  box-shadow:0 18px 45px rgba(23,105,194,.13);
+}
+
+.role-circle .role-icon{
+  width:65px;
+  height:65px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#edf5fd;
+  color:#1769c2;
+  font-size:30px;
+  font-weight:500;
+}
+
+.role-circle.worker{
+  border-color:#cfe2f5;
+}
+.role-circle.supplier{
+  border-color:#e1e9f1;
+}
+.role-circle.employer{
+  position:absolute;
+  top:0;
+  right:0;
+  width:112px;
+  font-size:15px;
+  gap:5px;
+  box-shadow:none;
+  background:#f8fbff;
+}
+.role-circle.employer .role-icon{
+  width:43px;
+  height:43px;
+  font-size:21px;
+}
+
+.role-caption{
+  position:absolute;
+  bottom:15px;
+  left:0;
+  right:0;
+  text-align:center;
+  color:#9aa8b6;
+  font-size:12px;
+}
+
+@media(max-width:560px){
+  .role-landing{
+    min-height:calc(100dvh - 75px);
+    padding:20px 12px 45px;
+  }
+  .role-stage{
+    min-height:390px;
+    gap:13px;
+    align-items:center;
+  }
+  .role-circle{
+    width:clamp(125px,39vw,165px);
+    font-size:16px;
+    gap:9px;
+  }
+  .role-circle .role-icon{
+    width:53px;
+    height:53px;
+    font-size:25px;
+  }
+  .role-circle.employer{
+    width:88px;
+    font-size:13px;
+  }
+  .role-circle.employer .role-icon{
+    width:34px;
+    height:34px;
+    font-size:17px;
+  }
+}
+</style>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 :root{--g:#1769c2;--dark:#123f73;--lime:#b9dcff;--bg:#f3f7fc;--ink:#183653;--muted:#71849a;--line:#dce7f3;--white:#fff;--warn:#fff3df;--shadow:0 8px 28px #123f7310}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 16px}header{background:linear-gradient(125deg,#103b70,#2379cf);color:#fff;padding:16px 0 24px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800}.logo{width:43px;height:43px;border-radius:14px;background:var(--lime);color:var(--dark);display:grid;place-items:center}.tag{font-size:11px;color:#c7ddd1}.top button{background:#ffffff16;border:1px solid #ffffff44;color:#fff;padding:8px 12px;border-radius:11px}.hero{display:flex;justify-content:space-between;align-items:center;padding-top:24px;gap:20px}.hero h1{font-size:clamp(24px,4vw,36px);line-height:1.5;margin:0 0 5px}.hero p{margin:0;color:#d0e2d8;line-height:2;font-size:14px}.metric{background:#ffffff14;border:1px solid #ffffff33;padding:12px 20px;border-radius:16px}.metric b{display:block;font-size:26px;color:var(--lime)}main{padding:22px 0 65px}.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tabs{display:flex;gap:7px;flex-wrap:wrap}.btn,.tab{border:0;border-radius:12px;padding:10px 14px;font-weight:700}.tab{background:#e8f1fb;color:var(--g)}.tab.active,.primary{background:var(--g);color:white}.secondary{background:#fff;color:var(--g);border:1px solid var(--line)}.filters,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:var(--shadow)}.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:9px;margin-bottom:14px}input,select,textarea{width:100%;border:1px solid #dce6de;border-radius:11px;padding:11px;background:#fbfcfa;color:var(--ink);min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #b5d3bd}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{display:block;font-size:21px}.muted,small{color:var(--muted);font-size:12px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow)}.cardtop{display:flex;gap:10px;align-items:center}.avatar{width:42px;height:42px;border-radius:13px;background:#e8f1fb;color:var(--g);display:grid;place-items:center;font-weight:800}.card h3{font-size:15px;margin:0}.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#eaf3ff;color:#245d96;font-size:11px;margin-inline-end:4px}.pill.warn{background:#fff2df;color:#8d5b19}.price{font-weight:800;color:var(--g)}.cardfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:9px;margin-top:auto}.notice{background:#fff8e9;border:1px solid #f0dfbb;color:#755525;padding:11px 13px;border-radius:12px;font-size:12px;line-height:2;margin:14px 0}.empty{grid-column:1/-1;text-align:center;padding:28px;background:#fff;border:1px dashed #c8d7cc;border-radius:15px;color:var(--muted)}.hidden{display:none!important}.modal{display:none;position:fixed;inset:0;background:#0a211bbd;z-index:10;align-items:center;justify-content:center;padding:12px}.modal.show{display:flex}.dialog{background:white;border-radius:19px;padding:18px;width:min(720px,100%);max-height:92dvh;overflow:auto}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.dialog h2{font-size:19px;margin:0}.close{border:0;border-radius:9px;padding:7px 10px;background:#edf2ed}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;font-weight:700;color:#53675d}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.help{font-size:11px;color:var(--muted);line-height:1.8}.geo{display:flex;gap:7px}.geo button{white-space:nowrap}.bid{background:#f6f9fd;border:1px solid var(--line);padding:9px;border-radius:10px;font-size:12px}.bidrow{display:flex;justify-content:space-between;gap:8px;align-items:center}.mapbox{border:1px dashed #c8d7ea;background:#f7faff;padding:12px;border-radius:12px;font-size:12px;color:var(--muted);line-height:1.9}.adminrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}footer{text-align:center;color:#849bb2;font-size:11px;padding:22px}
 .wizard-progress{display:flex;gap:5px;margin:0 0 16px}.wizard-progress span{height:5px;flex:1;background:#e6edf5;border-radius:10px}.wizard-progress span.on{background:#1769c2}.wizard-step{display:none}.wizard-step.active{display:block}.wizard-title{font-size:15px;font-weight:800;margin:0 0 12px;color:#164b82}.wizard-note{background:#eef6ff;border:1px solid #d5e8fb;padding:10px 12px;border-radius:12px;color:#365c82;font-size:12px;line-height:1.9;margin-top:10px}.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.choice-card{border:1px solid #dce7f3;background:#fff;border-radius:14px;padding:14px;text-align:center;color:#245d96;font-weight:700}.choice-card:has(input:checked){border:2px solid #1769c2;background:#eef6ff}.choice-card input{width:auto;margin-left:6px}.step-actions{display:flex;justify-content:space-between;gap:8px;margin-top:18px}.step-actions .btn{min-width:110px}.field small{line-height:1.8}
 @media(max-width:800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:1fr 1fr}.filters input:first-child{grid-column:1/-1}}
-@media(max-width:560px){.hero{display:block}.metric{display:none}.cards{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.filters input:first-child{grid-column:auto}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.dialog{padding:14px}.geo{flex-direction:column}.bar>div:last-child{display:flex;gap:6px}.bar .btn{padding:9px 10px;font-size:12px}}
+@media(max-width:560px){.hero{display:block}.metric{display:none}.cards{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.filters input:first-child{grid-column:auto}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.dialog{padding:14px}.geo{flex-direction:column}.bar>div:last-child{display:flex;gap:6px}.bar .btn{padding:9px 10px;font-size:13px}
+}/* FINAL RAHKAR DESIGN OVERRIDE */
+body{
+  background:#fff !important;
+  color:#183653 !important;
+}
 
-/* Minimal role entry */
-body{background:#fff;color:#111}
-.entry-screen{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:auto}
-.entry-screen[hidden]{display:none!important}
-.entry-language{position:absolute;top:max(18px,env(safe-area-inset-top));inset-inline-end:20px;width:62px;height:62px;border:0;border-radius:50%;background:#1769c2;color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
-.entry-roles{width:min(760px,100%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,4vw,36px);align-items:center}
-.entry-role{border:0;background:transparent;color:#111;display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 2px;font-weight:700;font-size:clamp(13px,2.4vw,17px)}
-.entry-role-circle{width:clamp(76px,19vw,112px);height:clamp(76px,19vw,112px);border-radius:50%;background:#1769c2;color:#fff;display:grid;place-items:center;box-shadow:none;transition:transform .15s ease}
-.entry-role:active .entry-role-circle{transform:scale(.96)}
-.entry-role-circle svg{width:42%;height:42%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.entry-detail{width:min(480px,100%);gap:18px;text-align:center}
-.entry-back{position:absolute;top:max(22px,env(safe-area-inset-top));inset-inline-start:20px;border:0;background:transparent;color:#1769c2;font-weight:700;padding:10px}
-.entry-detail h1{font-size:clamp(21px,5vw,28px);margin:0;color:#111}
-.entry-detail p{font-size:14px;color:#555;margin:0;line-height:1.9}
-.entry-detail select{background:#fff;border:1px solid #d8e1eb;border-radius:12px;color:#111;padding:14px;width:100%;font-size:15px}
-.entry-actions{display:grid;gap:10px;width:100%;margin-top:4px}
-.entry-primary{border:0;border-radius:13px;background:#1769c2;color:#fff;padding:14px;font-weight:700}
-.entry-secondary{border:1px solid #e1e7ef;border-radius:13px;background:#fff;color:#222;padding:12px;font-weight:600}
-#siteHeader,#siteMain,#siteFooter{background:#fff}
-#siteHeader{background:#fff;color:#111;border-bottom:1px solid #edf0f4;padding:12px 0}
-#siteHeader .brand{color:#111}#siteHeader .tag{color:#666}#siteHeader .logo{background:#1769c2;color:#fff;border-radius:50%}
-#siteHeader .top button{background:#fff;border:1px solid #e3e8ef;color:#1769c2}
-#siteHeader .hero{display:none}
-#siteMain{padding-top:18px}
-#siteMain .tab{background:#f4f7fb;color:#333}#siteMain .tab.active,#siteMain .primary{background:#1769c2;color:#fff}
-#siteMain .panel,#siteMain .filters,#siteMain .card,#siteMain .stat{box-shadow:none;border-color:#edf0f4;border-radius:13px}
-#siteMain input,#siteMain select,#siteMain textarea{background:#fff;border-color:#e1e7ef;color:#111}
-@media(max-width:480px){.entry-roles{gap:7px}.entry-role{gap:9px}.entry-role-circle{width:76px;height:76px}.entry-role-circle svg{width:38%;height:38%}}
-/* Entry roles: larger circles, vertical order */
-.entry-roles{width:min(360px,100%);grid-template-columns:1fr;gap:12px;align-items:center}
-.entry-role{gap:7px;padding:2px;font-size:16px}
-.entry-role[data-entry-role="employer"]{order:1}
-.entry-role[data-entry-role="supplier"]{order:2}
-.entry-role[data-entry-role="worker"]{order:3}
-.entry-role-circle{width:clamp(108px,27vw,128px);height:clamp(108px,27vw,128px)}
-.entry-role-circle svg{width:44%;height:44%}
-@media(max-height:700px){.entry-screen{justify-content:flex-start;padding-top:82px;padding-bottom:16px}.entry-roles{gap:8px}.entry-role-circle{width:98px;height:98px}}
+header{
+  background:#fff !important;
+  color:#183653 !important;
+  border-bottom:1px solid #edf1f5 !important;
+  padding:15px 0 !important;
+}
 
+.brand{color:#183653 !important}
+.logo{
+  background:#1769c2 !important;
+  color:#fff !important;
+  border-radius:50% !important;
+}
+.tag{color:#8b9aaa !important}
+.top button{
+  background:#fff !important;
+  color:#315d88 !important;
+  border:1px solid #e4ebf2 !important;
+}
+.hero{display:none !important}
 
-</style></head>
+.role-landing{
+  min-height:calc(100dvh - 90px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:35px 18px 65px;
+  background:#fff !important;
+}
+
+.role-stage{
+  position:relative;
+  width:min(760px,100%);
+  min-height:440px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(20px,7vw,75px);
+}
+
+.role-circle{
+  width:clamp(145px,22vw,205px);
+  aspect-ratio:1;
+  border:1px solid #e4edf6;
+  border-radius:50%;
+  background:#fff !important;
+  color:#183f65 !important;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  box-shadow:0 12px 38px rgba(24,63,101,.07);
+  font-family:inherit;
+  font-size:19px;
+  font-weight:800;
+}
+
+.role-circle .role-icon{
+  width:65px;
+  height:65px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#edf5fd !important;
+  color:#1769c2 !important;
+  font-size:30px;
+}
+
+.role-circle.employer{
+  position:absolute;
+  top:0;
+  right:0;
+  width:112px;
+  font-size:15px;
+  gap:5px;
+  box-shadow:none;
+  background:#f8fbff !important;
+}
+
+.role-circle.employer .role-icon{
+  width:43px;
+  height:43px;
+  font-size:21px;
+}
+
+.role-caption{
+  position:absolute;
+  bottom:15px;
+  left:0;
+  right:0;
+  text-align:center;
+  color:#9aa8b6;
+  font-size:12px;
+}
+
+@media(max-width:560px){
+  .role-landing{
+    min-height:calc(100dvh - 75px);
+    padding:20px 12px 45px;
+  }
+  .role-stage{
+    min-height:390px;
+    gap:13px;
+  }
+  .role-circle{
+    width:clamp(125px,39vw,165px);
+    font-size:16px;
+    gap:9px;
+  }
+  .role-circle .role-icon{
+    width:53px;
+    height:53px;
+    font-size:25px;
+  }
+  .role-circle.employer{
+    width:88px;
+    font-size:13px;
+  }
+  .role-circle.employer .role-icon{
+    width:34px;
+    height:34px;
+    font-size:17px;
+  }
+}
+</style><style id="rahkar-visual-redesign">
+
+/* ===== Rahkar visual redesign 2026: landing + application shell ===== */
+:root{--rk-blue:#1769c2;--rk-navy:#123f73;--rk-ink:#173653;--rk-soft:#f3f8fe;--rk-border:#e1ebf5;--rk-shadow:0 22px 65px rgba(18,63,115,.10)}
+body{background:#f5f8fc;color:var(--rk-ink)}
+header{position:relative;background:linear-gradient(115deg,#0d3768 0%,#155da8 55%,#287fd0 100%);color:#fff;padding:17px 0 20px;overflow:hidden}
+header:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff18;border-radius:50%;left:-160px;top:-280px;box-shadow:0 0 0 42px #ffffff08,0 0 0 84px #ffffff06;pointer-events:none}
+header .wrap{position:relative;z-index:1}.brand{color:#fff}.logo{background:#fff;color:#1769c2;border-radius:14px;box-shadow:0 8px 22px #001c3d35}.tag{color:#d8eaff}.top button{border-radius:999px;padding:9px 16px;backdrop-filter:blur(8px)}
+.hero{display:none!important}
+.role-landing{position:relative;isolation:isolate;min-height:calc(100svh - 86px);padding:clamp(38px,7vh,76px) 20px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(26px,5vh,48px);overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#e8f3ff 0%,#f7faff 48%,#f3f7fc 100%)}
+.role-landing:before,.role-landing:after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}.role-landing:before{width:430px;height:430px;right:-260px;top:8%;background:#dcecff80}.role-landing:after{width:360px;height:360px;left:-230px;bottom:-90px;background:#e4effb}
+.landing-intro{text-align:center;max-width:760px;padding:0 12px}.landing-kicker{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid #d5e6f8;background:#ffffffb8;border-radius:999px;color:#527596;font-size:12px;font-weight:700;letter-spacing:.1px}.landing-kicker i{width:7px;height:7px;background:#2c9b78;border-radius:50%;box-shadow:0 0 0 4px #2c9b781c}.landing-intro h1{margin:16px 0 8px;font-size:clamp(27px,4.2vw,43px);line-height:1.45;font-weight:900;color:#153b60;letter-spacing:-.7px}.landing-intro h1 em{font-style:normal;color:#1769c2}.landing-intro p{margin:0 auto;max-width:610px;color:#72869a;font-size:14px;line-height:2}
+.role-stage{width:min(980px,100%);min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;justify-content:center;gap:clamp(14px,3vw,30px);position:relative}
+.role-circle,.role-circle.employer{position:relative;inset:auto;width:100%;min-height:270px;aspect-ratio:auto;border:1px solid #e0eaf4;border-radius:26px;background:#ffffffd9;color:#183f65;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:25px 18px;box-shadow:0 12px 35px rgba(24,63,101,.055);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;white-space:normal}
+.role-circle:hover,.role-circle:focus-visible{transform:translateY(-7px);border-color:#9fc6ec;box-shadow:0 22px 48px rgba(23,105,194,.13);outline:none}
+.role-circle .role-icon,.role-circle.employer .role-icon{width:76px;height:76px;border-radius:23px;background:linear-gradient(145deg,#eaf4ff,#dcecff);color:#1769c2;display:grid;place-items:center;font-size:34px;margin-bottom:5px}
+.role-circle.supplier .role-icon{background:linear-gradient(145deg,#e9f7f3,#d8f0e8);color:#218568}.role-circle.employer .role-icon{background:linear-gradient(145deg,#fff3e5,#ffe6c8);color:#bd7622}
+.role-name{font-size:21px;font-weight:900;color:#173c60}.role-desc{min-height:42px;font-size:12px;line-height:1.9;color:#7a8ea2;text-align:center}.role-action{display:inline-flex;align-items:center;gap:12px;margin-top:8px;padding:9px 16px;border-radius:999px;background:#edf5fd;color:#1769c2;font-size:12px;font-weight:800}.role-circle.supplier .role-action{background:#eaf6f1;color:#218568}.role-circle.employer .role-action{background:#fff3e5;color:#ad6d20}.role-action b{font-size:17px;line-height:1}
+.landing-foot{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;color:#8799aa;font-size:11px}.landing-foot span:first-child{color:#53799d;font-weight:700}
+#appMain{padding-top:26px}.bar{align-items:center;gap:14px;margin-bottom:18px}.tabs{gap:8px}.tab{border:1px solid transparent;border-radius:999px;padding:10px 17px;background:#eaf2fb;color:#466d92;transition:.18s}.tab.active,.primary{background:linear-gradient(120deg,#1769c2,#287fd0);color:#fff;box-shadow:0 7px 18px #1769c226}.secondary{border:1px solid #d8e5f2;background:#fff;color:#27659e}.filters,.panel{border:1px solid #e2eaf3;border-radius:18px;box-shadow:0 10px 30px #153d6509}.stat{border:1px solid #e4edf6;border-radius:16px;box-shadow:0 5px 18px #17365308}.modal .dialog{border-radius:22px}
+@media(max-width:680px){.role-landing{min-height:calc(100svh - 76px);padding:35px 16px 22px;gap:26px}.landing-intro h1{font-size:27px}.landing-intro p{font-size:12px}.role-stage{grid-template-columns:1fr;max-width:430px;gap:12px}.role-circle,.role-circle.employer{min-height:0;display:grid;grid-template-columns:58px 1fr auto;grid-template-rows:auto auto;column-gap:13px;row-gap:2px;text-align:right;justify-items:start;padding:13px 15px;border-radius:19px}.role-circle .role-icon,.role-circle.employer .role-icon{grid-row:1/3;grid-column:1;width:54px;height:54px;border-radius:16px;font-size:25px;margin:0}.role-name{grid-column:2;grid-row:1;font-size:16px}.role-desc{grid-column:2;grid-row:2;min-height:0;text-align:right;font-size:10px}.role-action{grid-column:3;grid-row:1/3;margin:0;padding:8px 10px;font-size:10px;gap:5px}.landing-foot{gap:8px 18px;font-size:10px}.bar>div:last-child{display:flex;gap:7px;flex-wrap:wrap}.tab{padding:9px 12px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.role-circle,.tab{transition:none}}
+
+</style>
+</head>
 <body>
-<div id="entryStart" class="entry-screen">
-  <button id="entryLang" class="entry-language" type="button">زبان</button>
-  <div class="entry-roles">
-    <button class="entry-role" type="button" data-entry-role="worker"><span class="entry-role-circle"><svg viewBox="0 0 48 48"><path d="M8 28h32M12 28v8h24v-8M16 28v-5a8 8 0 0 1 16 0v5M10 18l4-5m24 5-4-5M18 10h12"/></svg></span><span data-entry-label="worker">کارگر</span></button>
-    <button class="entry-role" type="button" data-entry-role="employer"><span class="entry-role-circle"><svg viewBox="0 0 48 48"><path d="M7 39h34M11 39V17h26v22M18 17V9h12v8M17 25h5m5 0h5M17 32h5m5 0h5"/></svg></span><span data-entry-label="employer">کارفرما</span></button>
-    <button class="entry-role" type="button" data-entry-role="supplier"><span class="entry-role-circle"><svg viewBox="0 0 48 48"><path d="M8 17h32v23H8zM6 17l4-9h28l4 9M18 17v6h12v-6M17 29h14M17 34h9"/></svg></span><span data-entry-label="supplier">تأمین‌کننده</span></button>
+<header><div class="wrap"><div class="top"><div class="brand"><div class="logo">ر</div><div>راهکار<div class="tag">سامانه کاریابی و خدمات محلی</div></div></div><div class="adminrow"><button id="lang">دری</button><button id="install" class="hidden" data-t="install">نصب برنامه</button><button id="login" data-t="login">ورود / ثبت‌نام</button></div></div><div class="hero"><div><h1 data-t="hero">کار مناسب، آدم مناسب؛<br>نزدیک محل شما.</h1><p data-t="sub">خدمات محلی را پیدا کن، محدوده را بسنج و با قیمت پیشنهادی خودت سفارش بده.</p></div><div class="metric"><b id="workerN">۰</b><span data-t="providers">ارائه‌دهنده خدمات</span></div></div></div></header>
+
+<section id="roleLanding" class="role-landing" aria-label="انتخاب نقش در راهکار">
+  <div class="landing-intro">
+    <span class="landing-kicker"><i></i> بازار کار و خدمات محلی</span>
+    <h1>راه درستِ پیدا کردن <em>کار و همکار</em></h1>
+    <p>نیروی متخصص، سفارش واقعی و تأمین‌کننده معتبر؛ همه در یک مسیر ساده و نزدیک به محل فعالیت شما.</p>
   </div>
-</div>
-<div id="entryDetails" class="entry-screen entry-detail" hidden>
-  <button id="entryBack" class="entry-back" type="button">بازگشت</button>
-  <h1 id="entryQuestion">تخصص شما چیست؟</h1>
-  <p id="entryHint">برای نمایش موارد مرتبط، یک گزینه انتخاب کنید.</p>
-  <select id="entrySpecialty" aria-label="انتخاب تخصص"></select>
-  <div class="entry-actions">
-    <button id="entryContinue" class="entry-primary" type="button">مشاهده موارد مرتبط</button>
-    <button id="entryBrowse" class="entry-secondary" type="button">مشاهده همه موارد بدون ثبت‌نام</button>
+  <div class="role-stage">
+    <button class="role-circle worker" id="roleWorker" type="button" aria-label="ورود به عنوان کارگر">
+      <span class="role-icon">♙</span><span class="role-name">کارگر</span>
+      <span class="role-desc">مهارتت را معرفی کن و کار پیدا کن</span><span class="role-action">شروع عضویت <b>←</b></span>
+    </button>
+    <button class="role-circle supplier" id="roleSupplier" type="button" aria-label="ورود به عنوان تأمین‌کننده">
+      <span class="role-icon">▦</span><span class="role-name">تأمین‌کننده</span>
+      <span class="role-desc">کالا و خدماتت را عرضه کن</span><span class="role-action">ورود به بازار <b>←</b></span>
+    </button>
+    <button class="role-circle employer" id="roleEmployer" type="button" aria-label="ورود به عنوان کارفرما">
+      <span class="role-icon">⌂</span><span class="role-name">کارفرما</span>
+      <span class="role-desc">نیرو و خدمات موردنیازت را پیدا کن</span><span class="role-action">ثبت سفارش <b>←</b></span>
+    </button>
   </div>
-</div>
-<header id="siteHeader" class="hidden"><div class="wrap"><div class="top"><div class="brand"><div class="logo">ر</div><div>راهکار<div class="tag">سامانه کاریابی و خدمات محلی</div></div></div><div class="adminrow"><button id="lang">دری</button><button id="install" class="hidden" data-t="install">نصب برنامه</button><button id="login" data-t="login">ورود / ثبت‌نام</button></div></div><div class="hero"><div><h1 data-t="hero">کار مناسب، آدم مناسب؛<br>نزدیک محل شما.</h1><p data-t="sub">خدمات محلی را پیدا کن، محدوده را بسنج و با قیمت پیشنهادی خودت سفارش بده.</p></div><div class="metric"><b id="workerN">۰</b><span data-t="providers">ارائه‌دهنده خدمات</span></div></div></div></header>
-<main id="siteMain" class="wrap hidden">
+  <div class="landing-foot"><span>✦ انتخاب نقش، شروع همکاری</span><span>شفافیت در سفارش · ارتباط مستقیم · مقایسه آسان</span></div>
+</section>
+
+<main class="wrap hidden" id="appMain">
 <div class="bar"><div class="tabs"><button class="tab active" data-view="workers" data-t="find">پیدا کردن نیرو</button><button class="tab" data-view="jobs" data-t="jobs">درخواست‌های کار</button><button class="tab" data-view="suppliers">تأمین‌کنندگان و مقایسه قیمت</button><button class="tab" data-view="dashboard" data-t="dashboard">حساب من</button></div><div><button class="btn primary" id="newWorker" data-t="join">＋ عضویت نیرو</button> <button class="btn secondary" id="newJob" data-t="post">＋ ثبت سفارش</button></div></div>
 <section id="workersView"><div class="filters"><input id="q" placeholder="جست‌وجو: نقاش، جوشکار، باربری..." data-ph="search"><select id="skillFilter"><option value="" data-t="allskills">همه تخصص‌ها</option></select><select id="cityFilter"><option value="*" data-t="allcities">همه شهرها</option></select><button class="btn secondary" id="reset" data-t="clear">پاک‌کردن</button></div><div class="stats"><div class="stat"><b id="workersTotal">۰</b><small data-t="workers">نیروی ثبت‌شده</small></div><div class="stat"><b id="jobsTotal">۰</b><small data-t="activejobs">سفارش فعال</small></div><div class="stat"><b data-t="devVersion">نسخه توسعه</b><small data-t="serverstatus">اتصال به سرور در صورت راه‌اندازی</small></div></div><div class="cards" id="workerCards"></div></section>
 <section id="jobsView" class="hidden"><h2 data-t="joblist">سفارش‌های ثبت‌شده</h2><div class="cards" id="jobCards"></div></section>
@@ -83,7 +362,7 @@ body{background:#fff;color:#111}
 </main>
 <datalist id="iranProvinces"><option value="آذربایجان شرقی"><option value="آذربایجان غربی"><option value="اردبیل"><option value="اصفهان"><option value="البرز"><option value="ایلام"><option value="بوشهر"><option value="تهران"><option value="چهارمحال و بختیاری"><option value="خراسان جنوبی"><option value="خراسان رضوی"><option value="خراسان شمالی"><option value="خوزستان"><option value="زنجان"><option value="سمنان"><option value="سیستان و بلوچستان"><option value="فارس"><option value="قزوین"><option value="قم"><option value="کردستان"><option value="کرمان"><option value="کرمانشاه"><option value="کهگیلویه و بویراحمد"><option value="گلستان"><option value="گیلان"><option value="لرستان"><option value="مازندران"><option value="مرکزی"><option value="هرمزگان"><option value="همدان"><option value="یزد"></datalist>
 <datalist id="iranCities"><option value="تهران"><option value="کرج"><option value="شهریار"><option value="اسلامشهر"><option value="قدس"><option value="ورامین"><option value="پردیس"><option value="قم"><option value="اصفهان"><option value="کاشان"><option value="نجف‌آباد"><option value="شاهین‌شهر"><option value="مشهد"><option value="نیشابور"><option value="سبزوار"><option value="شیراز"><option value="مرودشت"><option value="کازرون"><option value="تبریز"><option value="مراغه"><option value="میانه"><option value="ارومیه"><option value="خوی"><option value="مهاباد"><option value="اردبیل"><option value="خلخال"><option value="اهواز"><option value="دزفول"><option value="آبادان"><option value="خرمشهر"><option value="کرمانشاه"><option value="اسلام‌آباد غرب"><option value="سنندج"><option value="سقز"><option value="کرمان"><option value="رفسنجان"><option value="سیرجان"><option value="یزد"><option value="میبد"><option value="بندرعباس"><option value="قشم"><option value="بوشهر"><option value="برازجان"><option value="رشت"><option value="لاهیجان"><option value="انزلی"><option value="ساری"><option value="آمل"><option value="بابل"><option value="قائم‌شهر"><option value="گرگان"><option value="گنبدکاووس"><option value="همدان"><option value="ملایر"><option value="اراک"><option value="ساوه"><option value="زنجان"><option value="قزوین"><option value="خرم‌آباد"><option value="بروجرد"><option value="ایلام"><option value="بیرجند"><option value="بجنورد"><option value="زاهدان"><option value="چابهار"><option value="زابل"><option value="سمنان"><option value="شاهرود"><option value="یاسوج"><option value="شهرکرد"><option value="یاسوج"><option value="کیش"><option value="مرند"><option value="رفسنجان"></datalist>
-<footer id="siteFooter" class="hidden">راهکار — سامانه کاریابی و خدمات محلی</footer>
+<footer>راهکار — سامانه کاریابی و خدمات محلی</footer>
 
 <div class="modal" id="supplierModal"><div class="dialog"><div class="dialoghead"><h2>ثبت‌نام تأمین‌کننده</h2><button class="close" data-close>✕</button></div><form id="supplierForm"><div class="formgrid"><div class="field"><label>نام فروشگاه / شرکت</label><input name="businessName" required></div><div class="field"><label>نوع کسب‌وکار</label><select name="businessType"><option value="store">فروشگاه</option><option value="wholesaler">عمده‌فروش</option><option value="manufacturer">تولیدکننده</option><option value="representative">نمایندگی</option><option value="distributor">توزیع‌کننده</option></select></div><div class="field"><label>شناسه ملی</label><input name="nationalId"></div><div class="field"><label>شماره ثبت</label><input name="registrationNo"></div><div class="field"><label>شماره جواز</label><input name="licenseNo"></div><div class="field"><label>تلفن تماس (موبایل)</label><input name="phone" required></div><div class="field"><label>استان</label><input name="province" list="iranProvinces" required></div><div class="field"><label>شهر</label><input name="city" list="iranCities" required></div><div class="field full"><label>نشانی محل فعالیت</label><input name="address" required></div><div class="field full"><label>وب‌سایت (اختیاری)</label><input name="website" type="url"></div><div class="field"><label>مدرک هویتی مدیر / مالک</label><input name="identityDoc" type="file" accept="image/jpeg,image/png,application/pdf" required></div><div class="field"><label>مدرک ثبت کسب‌وکار</label><input name="businessDoc" type="file" accept="image/jpeg,image/png,application/pdf" required></div><div class="field"><label>جواز کسب (در صورت وجود)</label><input name="licenseDoc" type="file" accept="image/jpeg,image/png,application/pdf"></div><div class="field"><label>مدرک نمایندگی / توزیع (در صورت ادعا)</label><input name="representationDoc" type="file" accept="image/jpeg,image/png,application/pdf"></div></div><p class="help">مدارک هویتی و ثبتی به‌صورت خصوصی ذخیره و توسط مدیریت بررسی می‌شوند. ثبت اطلاعات به‌تنهایی به معنی تأیید نیست.</p><div class="actions"><button class="btn primary">ارسال برای بررسی</button></div></form></div></div>
 <div class="modal" id="supplierProductModal"><div class="dialog"><div class="dialoghead"><h2>ثبت کالا و قیمت</h2><button class="close" data-close>✕</button></div><form id="supplierProductForm"><div class="formgrid"><div class="field"><label>دسته کالا</label><select name="category" id="supplierProductCategory" required></select></div><div class="field"><label>نام دقیق کالا</label><input name="title" required></div><div class="field"><label>برند</label><input name="brand"></div><div class="field"><label>تولیدکننده</label><input name="manufacturer"></div><div class="field"><label>مدل / گرید</label><input name="model"></div><div class="field"><label>کد کالا / SKU</label><input name="sku"></div><div class="field full"><label>مشخصات فنی دقیق</label><textarea name="specification" rows="2" placeholder="مثلاً تیپ، عیار، ابعاد، ضخامت، استاندارد..."></textarea></div><div class="field"><label>واحد فروش</label><input name="unit" placeholder="کیسه، شاخه، تن، مترمربع..." required></div><div class="field"><label>قیمت واحد (تومان)</label><input name="price" type="number" min="0" required></div><div class="field"><label>حداقل سفارش</label><input name="minOrder" type="number" min="0.01" step="0.01" value="1"></div><div class="field"><label>وضعیت موجودی</label><select name="stockStatus"><option value="available">موجود</option><option value="limited">موجودی محدود</option><option value="out_of_stock">ناموجود</option><option value="quote_only">استعلام قیمت</option></select></div><div class="field"><label>استان تحویل</label><input name="province" list="iranProvinces" required></div><div class="field"><label>شهر تحویل</label><input name="city" list="iranCities" required></div><div class="field"><label>زمان تحویل (روز)</label><input name="deliveryDays" type="number" min="0"></div><div class="field"><label>مبدأ / کشور سازنده</label><input name="productOrigin"></div><div class="field"><label>شماره استاندارد</label><input name="standardCode"></div><div class="field"><label>شماره بچ / سری ساخت</label><input name="batchNo"></div><div class="field"><label>فاکتور قابل ارائه</label><select name="invoiceAvailable"><option value="1">بله</option><option value="0">خیر</option></select></div><div class="field full"><label>هزینه و شرایط حمل</label><input name="shippingNote"></div></div><p class="help">کالای ثبت‌شده تا بررسی مدارک اصالت با برچسب «تأییدنشده» نمایش داده می‌شود.</p><div class="actions"><button class="btn primary">ثبت کالا</button></div></form></div></div>
@@ -112,23 +391,6 @@ body{background:#fff;color:#111}
 <div class="modal" id="bidModal"><div class="dialog"><div class="dialoghead"><h2 data-t="bidtitle">ارسال پیشنهاد قیمت</h2><button class="close" data-close>✕</button></div><form id="bidForm"><input type="hidden" name="jobId"><div class="field"><label data-t="offer">قیمت پیشنهادی شما (تومان)</label><input name="amount" type="number" required min="0"></div><div class="field"><label data-t="message">پیام</label><textarea name="message"></textarea></div><div class="actions"><button class="btn primary" type="submit" data-t="send">ارسال پیشنهاد</button></div></form></div></div>
 
 <script>
-/* Fallback navigation: keeps the main entry points responsive if a later app initializer fails. */
-(()=>{
-  const open=id=>{const el=document.getElementById(id);if(el){el.classList.add('show');el.style.display='flex'}};
-  document.addEventListener('click',e=>{
-    const b=e.target.closest('button');if(!b)return;
-    if(b.id==='login' && typeof b.onclick!=='function')open('authModal');
-    if(b.id==='newWorker' && typeof b.onclick!=='function'){const r=document.querySelector('#authForm [name="role"]');if(r)r.value='worker';open('authModal')}
-    if(b.id==='newJob' && typeof b.onclick!=='function'){const r=document.querySelector('#authForm [name="role"]');if(r)r.value='employer';open('authModal')}
-    if(b.hasAttribute('data-view') && typeof b.onclick!=='function'){
-      document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));
-      ['workers','jobs','suppliers','dashboard'].forEach(v=>{const el=document.getElementById(v+'View');if(el)el.classList.toggle('hidden',v!==b.dataset.view)});
-    }
-  });
-  window.addEventListener('error',e=>{console.error('Rahkar startup error:',e.message,e.filename,e.lineno)});
-})();
-</script>
-<script>
 const T={
 fa:{tag:'سامانه کاریابی و خدمات محلی',install:'نصب برنامه',login:'ورود / ثبت‌نام',hero:'کار مناسب، آدم مناسب؛<br>نزدیک محل شما.',sub:'خدمات محلی را پیدا کن، محدوده را بسنج و با قیمت پیشنهادی خودت سفارش بده.',providers:'ارائه‌دهنده خدمات',find:'پیدا کردن نیرو',jobs:'درخواست‌های کار',dashboard:'حساب من',join:'＋ عضویت نیرو',post:'＋ ثبت سفارش',search:'جست‌وجو: نقاش، جوشکار، باربری...',allskills:'همه تخصص‌ها',allcities:'همه شهرها',clear:'پاک‌کردن',workers:'نیروی ثبت‌شده',activejobs:'سفارش فعال',serverstatus:'اتصال به سرور در صورت راه‌اندازی',joblist:'سفارش‌های ثبت‌شده',myaccount:'حساب کاربری من',editprofile:'تکمیل پروفایل نیروی کار',logout:'خروج',admin:'مدیریت و بررسی مدارک',adminhint:'برای بررسی مدارک، شکایت‌ها و پرداخت‌ها وارد پنل مدیریت شوید.',notice:'نسخه توسعه راهکار: برای فعال‌شدن پیامک و پرداخت واقعی، کلیدهای سرویس‌دهندگان باید در سرور تنظیم شوند. نقشه و مسیریابی فعلی از سرویس‌های عمومی استفاده می‌کند.',auth:'ورود / ثبت‌نام',mobile:'شماره موبایل',role:'نوع حساب',workerrole:'نیروی کار',employerrole:'کارفرما',authhint:'ابتدا کد یک‌بارمصرف را به شماره خود ارسال کنید.',continue:'ادامه',workerform:'پروفایل نیروی کار',name:'نام و نام خانوادگی',phone:'شماره تماس',phonehint:'09…',originhint:'نشانی یا محله',locationhint:'موقعیت یا نشانی',nationality:'تابعیت',skill:'تخصص',province:'استان',city:'شهر',area:'محله / محدوده',radius:'شعاع رفت‌وآمد (کیلومتر)',origin:'مبدأ تقریبی فعالیت',gps:'ثبت موقعیت من',privacy:'آدرس دقیق منزل عمومی نیست؛ فقط محدوده فعالیت نمایش داده می‌شود.',wage:'دستمزد پیشنهادی روزانه (تومان)',experience:'سابقه کاری',idfile:'مدرک هویتی / اقامتی',skillfile:'مدرک مهارتی',bio:'توضیحات',docnotice:'فایل مدارک فقط در صورت اتصال امن به سرور آپلود می‌شود. مدارک هویتی را در نسخه نمایشی وارد نکنید.',save:'ذخیره پروفایل',jobform:'ثبت سفارش',title:'عنوان کار',address:'آدرس محل انجام کار',pin:'موقعیت GPS (اختیاری)',budget:'قیمت پیشنهادی کارفرما (تومان)',time:'زمان انجام',employer:'نام کارفرما',description:'شرح کار',addressprivacy:'آدرس دقیق پس از انتخاب نیرو در اختیار او قرار می‌گیرد؛ در نسخه آزمایشی اطلاعات محرمانه منتشر نکنید.',publish:'انتشار سفارش',bidtitle:'ارسال پیشنهاد قیمت',offer:'قیمت پیشنهادی شما (تومان)',message:'پیام',send:'ارسال پیشنهاد',noWorkers:'نیرویی پیدا نشد.',noJobs:'هنوز سفارشی ثبت نشده است.',outside:'بیرون از محدوده انتخابی',within:'داخل محدوده فعالیت',km:'کیلومتر',distance:'فاصله مستقیم تقریبی',apply:'ارسال پیشنهاد',bids:'پیشنهادها',choose:'انتخاب پیشنهاد',chosen:'انتخاب‌شده',pending:'در انتظار بررسی',verified:'تأیید شده',unverified:'بررسی نشده',gpsFail:'مکان‌یابی انجام نشد؛ مجوز مرورگر را بررسی کنید.',secure:'GPS فقط در HTTPS یا localhost کار می‌کند.',saved:'ذخیره شد.',outwarn:'این سفارش بیرون از شعاع فعالیت شماست. با آگاهی از فاصله ادامه می‌دهید؟',emptyaccount:'هنوز وارد نشده‌اید.',logged:'وارد شده‌اید.',nearby:'نزدیک شما',noDistance:'مختصات کافی برای محاسبه فاصله وجود ندارد.',price:'قیمت',perday:'تومان / روز',adminapi:'برای مدیریت مدارک، شکایت‌ها و پرداخت‌ها از پنل مدیریت استفاده کنید.',gpsSaved:'موقعیت ثبت شد',iosInstall:'در آیفون: Safari سپس Share و بعد Add to Home Screen',currency:'تومان',docsUploaded:'مدارک با موفقیت بارگذاری شد.',devVersion:'نسخه راهکار'},
 dr:{tag:'سامانه کاریابی و خدمات محلی',install:'نصب برنامه',login:'ورود / ثبت‌نام',hero:'کار مناسب، فرد مناسب؛<br>در نزدیک شما.',sub:'خدمات محلّی را پیدا کنید، فاصله را بسنجید و با نرخ پیشنهادی خود درخواست کار ثبت کنید.',providers:'خدمات‌دهندگان',find:'پیدا کردن کارگر',jobs:'درخواست‌های کاری',dashboard:'حساب من',join:'＋ پیوستن به‌عنوان کارگر',post:'＋ ثبت درخواست کار',search:'جست‌وجو: رنگ‌مال، جوشکار، باربری...',allskills:'همه حرفه‌ها',allcities:'همه شهرها',clear:'پاک‌کردن',workers:'کارگران ثبت‌شده',activejobs:'درخواست‌های فعال',serverstatus:'پس از راه‌اندازی به سرور وصل می‌شود',joblist:'درخواست‌های ثبت‌شده',myaccount:'حساب کاربری من',editprofile:'تکمیل معلومات کارگر',logout:'خروج',admin:'مدیریت و بررسی اسناد',adminhint:'برای بررسی مدارک، شکایت‌ها و پرداخت‌ها وارد پنل مدیریت شوید.',notice:'نسخه توسعه راهکار: برای فعال‌شدن پیامک و پرداخت واقعی، کلیدهای سرویس‌دهندگان باید در سرور تنظیم شوند. نقشه و مسیر‌یابی فعلی از سرویس‌های عمومی استفاده می‌کند.',auth:'ورود / ثبت‌نام',mobile:'شماره تیلفون',role:'نوع حساب',workerrole:'کارگر',employerrole:'کارفرما',authhint:'ابتدا کد یک‌بارمصرف را به شماره خود ارسال کنید.',continue:'ادامه',workerform:'معلومات کارگر',name:'نام و تخلص',phone:'شماره تماس',phonehint:'09…',originhint:'نشانی یا محل',locationhint:'موقعیت یا نشانی',nationality:'تابعیت',skill:'حرفه',province:'ولایت',city:'شهر',area:'ناحیه / محل',radius:'محدوده رفت‌وآمد (کیلومتر)',origin:'محل تقریبی فعالیت',gps:'ثبت موقعیت فعلی من',privacy:'نشانی دقیق خانه به نمایش گذاشته نمی‌شود؛ تنها محدوده فعالیت نشان داده می‌شود.',wage:'مزد پیشنهادی روزانه (تومان)',experience:'تجربه کاری',idfile:'سند هویتی / اقامتی',skillfile:'سند مهارت',bio:'درباره خودتان',docnotice:'اسناد تنها در صورت اتصال مصون به سرور بارگذاری می‌شوند. در نسخه آزمایشی اسناد واقعی را وارد نکنید.',save:'ذخیره معلومات',jobform:'ثبت درخواست کار',title:'عنوان کار',address:'نشانی محل کار',pin:'موقعیت GPS (اختیاری)',budget:'نرخ پیشنهادی کارفرما (تومان)',time:'زمان انجام کار',employer:'نام کارفرما',description:'شرح کار',addressprivacy:'نشانی دقیق پس از انتخاب کارگر در اختیار او گذاشته می‌شود؛ در نسخه آزمایشی معلومات محرمانه نشر نکنید.',publish:'ثبت درخواست',bidtitle:'فرستادن نرخ پیشنهادی',offer:'نرخ پیشنهادی شما (تومان)',message:'پیام',send:'فرستادن پیشنهاد',noWorkers:'هیچ کارگری پیدا نشد.',noJobs:'تا هنوز هیچ درخواست کاری ثبت نشده است.',outside:'بیرون از محدوده تعیین‌شده',within:'در محدوده فعالیت',km:'کیلومتر',distance:'فاصله مستقیم تقریبی',apply:'فرستادن پیشنهاد',bids:'پیشنهادها',choose:'انتخاب پیشنهاد',chosen:'انتخاب‌شده',pending:'در حال بررسی',verified:'تأییدشده',unverified:'تأییدنشده',gpsFail:'موقعیت‌یابی انجام نشد؛ اجازه مرورگر را بررسی کنید.',secure:'موقعیت‌یابی GPS تنها در HTTPS یا localhost کار می‌کند.',saved:'ذخیره شد.',outwarn:'این درخواست بیرون از محدوده رفت‌وآمد شماست. آیا با آگاهی از فاصله ادامه می‌دهید؟',emptyaccount:'هنوز وارد حساب نشده‌اید.',logged:'وارد حساب شده‌اید.',nearby:'نزدیک شما',noDistance:'برای محاسبه فاصله، مختصات کافی موجود نیست.',price:'نرخ',perday:'تومان در روز',adminapi:'مدیریت اسناد و کاربران از راه API، به حساب مدیر در سرور نیاز دارد.',gpsSaved:'موقعیت ثبت شد',iosInstall:'در آیفون: Safari را باز کنید، Share را بزنید و Add to Home Screen را انتخاب کنید',currency:'تومان',docsUploaded:'اسناد با موفقیت بارگذاری شد.',devVersion:'نسخه آزمایشی'}
@@ -151,11 +413,20 @@ const skillGroups={
 };
 const skills=Object.values(skillGroups).flat();
 const skillsDr=skills.map(s=>({'نقاشی ساختمان':'رنگ‌مالی ساختمان','لوله‌کشی':'نلدوانی','نظافت':'پاک‌کاری','تعمیرات لوازم':'ترمیم وسایل'}[s]||s));
-let lang=localStorage.getItem('kr_lang')==='dr'?'dr':'fa',me=null;try{me=JSON.parse(localStorage.getItem('kr_me')||'null')}catch(e){localStorage.removeItem('kr_me')}
+let lang='fa',me=null;
+try {
+  lang=localStorage.getItem('kr_lang')||'fa';
+  me=JSON.parse(localStorage.getItem('kr_me')||'null');
+} catch(e) {
+  localStorage.removeItem('kr_me');
+  localStorage.removeItem('kr_lang');
+  lang='fa';
+  me=null;
+}
 const api=async(path,opts={})=>{let r=await fetch('/api'+path,{...opts,headers:{'Content-Type':'application/json',...(me?.token?{Authorization:'Bearer '+me.token}:{}),...(opts.headers||{})}});if(!r.ok)throw new Error((await r.json().catch(()=>({error:'خطا'}))).error||'خطا');return r.json()};
 let workers=[],jobs=[];
-document.getElementById('lang').onclick=()=>{lang=lang==='fa'?'dr':'fa';localStorage.setItem('kr_lang',lang);localize();entryText()};
-const t=k=>T[lang]?.[k]||T.fa[k]||k,fmt=n=>new Intl.NumberFormat('fa-IR').format(Number(n)||0),normCity=v=>String(v??'').normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u200f\u200e]/g,'').replace(/\s+/g,' ').trim().toLocaleLowerCase('fa-IR'),skillLabel=s=>{let i=skills.indexOf(s);return lang==='dr'&&i>=0?skillsDr[i]:(s||'')},errorText=m=>lang==='dr'?({'ابتدا وارد حساب شوید':'نخست وارد حساب شوید','ورود آزمایشی در محیط انتشار غیرفعال است':'ورود آزمایشی در نسخهٔ نشرشده غیرفعال است','اطلاعات ورود معتبر نیست':'معلومات ورود معتبر نیست','این حساب نیروی کار نیست':'این حساب مربوط کارگر نیست','فیلدهای ضروری را تکمیل کنید':'خانه‌های ضروری را تکمیل کنید','برای ثبت سفارش با حساب کارفرما وارد شوید':'برای ثبت درخواست با حساب کارفرما وارد شوید','اطلاعات سفارش ناقص است':'معلومات درخواست کامل نیست','فقط نیروی کار می‌تواند پیشنهاد بدهد':'تنها کارگر می‌تواند پیشنهاد بفرستد','سفارش یا مبلغ معتبر نیست':'درخواست یا مبلغ معتبر نیست','ابتدا پروفایل نیروی کار را تکمیل کنید':'نخست معلومات کارگر را تکمیل کنید','برای این سفارش قبلاً پیشنهاد داده‌اید':'برای این درخواست پیش از این پیشنهاد فرستاده‌اید','دسترسی مجاز نیست':'اجازهٔ دسترسی ندارید','ابتدا پروفایل بسازید':'نخست پروفایل بسازید','درخواست نامعتبر':'درخواست معتبر نیست'})[m]||m:m,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('lang').onclick=()=>{lang=lang==='fa'?'dr':'fa';localStorage.setItem('kr_lang',lang);localize()};
+const t=k=>T[lang][k]||T.fa[k]||k,fmt=n=>new Intl.NumberFormat('fa-IR').format(Number(n)||0),normCity=v=>String(v??'').normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u200f\u200e]/g,'').replace(/\s+/g,' ').trim().toLocaleLowerCase('fa-IR'),skillLabel=s=>{let i=skills.indexOf(s);return lang==='dr'&&i>=0?skillsDr[i]:(s||'')},errorText=m=>lang==='dr'?({'ابتدا وارد حساب شوید':'نخست وارد حساب شوید','ورود آزمایشی در محیط انتشار غیرفعال است':'ورود آزمایشی در نسخهٔ نشرشده غیرفعال است','اطلاعات ورود معتبر نیست':'معلومات ورود معتبر نیست','این حساب نیروی کار نیست':'این حساب مربوط کارگر نیست','فیلدهای ضروری را تکمیل کنید':'خانه‌های ضروری را تکمیل کنید','برای ثبت سفارش با حساب کارفرما وارد شوید':'برای ثبت درخواست با حساب کارفرما وارد شوید','اطلاعات سفارش ناقص است':'معلومات درخواست کامل نیست','فقط نیروی کار می‌تواند پیشنهاد بدهد':'تنها کارگر می‌تواند پیشنهاد بفرستد','سفارش یا مبلغ معتبر نیست':'درخواست یا مبلغ معتبر نیست','ابتدا پروفایل نیروی کار را تکمیل کنید':'نخست معلومات کارگر را تکمیل کنید','برای این سفارش قبلاً پیشنهاد داده‌اید':'برای این درخواست پیش از این پیشنهاد فرستاده‌اید','دسترسی مجاز نیست':'اجازهٔ دسترسی ندارید','ابتدا پروفایل بسازید':'نخست پروفایل بسازید','درخواست نامعتبر':'درخواست معتبر نیست'})[m]||m:m,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function modal(id,on){document.getElementById(id).classList.toggle('show',on)}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show')));
 function populate(){['skillFilter','workerSkill','jobSkill'].forEach(id=>{let el=document.getElementById(id),v=el.value,first=id==='skillFilter'?`<option value="">${t('allskills')}</option>`:`<option value="">${t('skill')}</option>`;el.innerHTML=first+Object.entries(skillGroups).map(([group,items])=>`<optgroup label="${group}">${items.map(s=>{const i=skills.indexOf(s);return `<option value="${s}">${lang==='dr'?skillsDr[i]:s}</option>`}).join('')}</optgroup>`).join('');el.value=v})}
@@ -243,19 +514,689 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(
 
 let supplierCategories=[];async function loadSuppliers(){const qv=document.getElementById('supplierSearch').value.trim(),cat=document.getElementById('supplierCategory').value,city=document.getElementById('supplierCity').value.trim();try{const rows=await api('/suppliers/products?'+new URLSearchParams({q:qv,category:cat,city}));const root=document.getElementById('supplierResults');if(!rows.length){root.innerHTML='<div class="empty">محصولی با این مشخصات پیدا نشد.</div>';return}root.innerHTML=rows.map(x=>`<article class="card"><div class="cardtop"><div class="avatar">▦</div><div><h3>${esc(x.title)}</h3><small>${esc(x.brand||x.manufacturer||x.category)} · ${esc(x.model||'')}</small></div></div><div><span class="pill">${esc(x.category)}</span><span class="pill ${x.productAuthStatus==='verified'?'':'warn'}">${x.productAuthStatus==='verified'?'اصالت کالا تأییدشده':'اصالت کالا تأییدنشده'}</span></div><div class="price">${Number(x.price).toLocaleString('fa-IR')} تومان / ${esc(x.unit)}</div><div class="muted">${esc(x.supplierName)} · ${esc(x.city)} · امتیاز ${Number(x.rating||0).toFixed(1)} (${x.ratingCount})</div><div class="muted">هویت و کسب‌وکار تأییدشده · اصالت تأمین‌کننده: ${x.supplierAuthenticityStatus==='verified'?'تأییدشده':'در انتظار بررسی'} · ${x.stockStatus==='available'?'موجود':x.stockStatus==='limited'?'موجودی محدود':x.stockStatus==='out_of_stock'?'ناموجود':'استعلام قیمت'}</div><div class="muted">تحویل: ${x.deliveryDays==null?'توافقی':x.deliveryDays+' روز'} · حداقل سفارش: ${x.minOrder} ${esc(x.unit)}</div><div class="muted">آخرین بروزرسانی قیمت: ${new Date(x.priceUpdatedAt+'Z').toLocaleString('fa-IR')}</div><div class="cardfoot"><span class="muted">${x.invoiceAvailable?'فاکتور قابل ارائه':'بدون تضمین فاکتور'}</span><button class="btn secondary" onclick="compareSupplier(${x.id})">افزودن به مقایسه</button></div></article>`).join('')}catch(e){document.getElementById('supplierResults').innerHTML='<div class="empty">دریافت فهرست تأمین‌کنندگان ناموفق بود. اتصال سرور را بررسی کنید.</div>'}}
 let supplierCompareIds=[];window.compareSupplier=async id=>{if(!supplierCompareIds.includes(id)&&supplierCompareIds.length<5)supplierCompareIds.push(id);const selected=await api('/suppliers/products/'+id+'/compare');supplierCompareIds=selected.map(x=>x.id);const box=document.getElementById('supplierCompare');box.classList.remove('hidden');box.innerHTML='<h3>مقایسه پیشنهادها</h3>'+selected.map(x=>`<div class="bidrow" style="padding:8px 0;border-bottom:1px solid #e5ebf2"><div><b>${esc(x.supplierName)}</b><div class="muted">${esc(x.title)} · ${esc(x.brand||'بدون برند')}</div><div class="muted">${esc(x.city)} · ${x.deliveryDays??'توافقی'} روز</div><div class="muted">اصالت کالا: ${x.productAuthStatus==='verified'?'تأییدشده':'تأییدنشده'}</div></div><b class="price">${Number(x.price).toLocaleString('fa-IR')} تومان/${esc(x.unit)}</b><button class="btn secondary" onclick="supplierCompareIds=supplierCompareIds.filter(v=>v!==${x.id});compareSupplierRender()">حذف</button></div>`).join('')+'<div class="actions"><button class="btn secondary" onclick="supplierCompareIds=[];document.getElementById(\'supplierCompare\').classList.add(\'hidden\')">پاک‌کردن مقایسه</button></div>'};window.compareSupplierRender=()=>{const ids=[...supplierCompareIds];supplierCompareIds=[];ids.forEach(id=>compareSupplier(id))};
-async function initSupplierUI(){try{supplierCategories=await api('/suppliers/categories');for(const id of ['supplierCategory','supplierProductCategory'])document.getElementById(id).innerHTML='<option value="">'+(id==='supplierCategory'?'همه دسته‌ها':'انتخاب دسته')+'</option>'+supplierCategories.map(c=>`<option>${esc(c)}</option>`).join('')}catch(e){}if(entryRole==='supplier')entryFill();loadSuppliers()}
+async function initSupplierUI(){try{supplierCategories=await api('/suppliers/categories');for(const id of ['supplierCategory','supplierProductCategory'])document.getElementById(id).innerHTML='<option value="">'+(id==='supplierCategory'?'همه دسته‌ها':'انتخاب دسته')+'</option>'+supplierCategories.map(c=>`<option>${esc(c)}</option>`).join('')}catch(e){}loadSuppliers()}
 document.getElementById('supplierSearchBtn').onclick=loadSuppliers;document.getElementById('supplierRegisterBtn').onclick=()=>{if(!me){document.querySelector('#authForm [name=role]').value='employer';modal('authModal',true);alert('ابتدا با حساب کارفرما وارد شوید.');return}if(me.role!=='employer')return alert('برای ثبت تأمین‌کننده باید حساب کارفرما داشته باشید.');modal('supplierModal',true)};document.getElementById('supplierProductBtn').onclick=()=>{if(!me){document.querySelector('#authForm [name=role]').value='employer';modal('authModal',true);alert('ابتدا وارد حساب کارفرما شوید.');return}if(me.role!=='employer')return alert('ثبت کالا فقط برای حساب تأمین‌کننده مجاز است.');modal('supplierProductModal',true)};document.getElementById('supplierForm').onsubmit=async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));const files={identity:f.elements.identityDoc.files[0],business:f.elements.businessDoc.files[0],license:f.elements.licenseDoc.files[0],representation:f.elements.representationDoc.files[0]};delete d.identityDoc;delete d.businessDoc;delete d.licenseDoc;delete d.representationDoc;try{const r=await api('/suppliers',{method:'POST',body:JSON.stringify(d)});const fd=new FormData();for(const [k,v] of Object.entries(files))if(v)fd.append(k,v);const up=await fetch('/api/suppliers/documents',{method:'POST',headers:me?.token?{Authorization:'Bearer '+me.token}:{},body:fd});const uj=await up.json();if(!up.ok)throw Error(uj.error||'بارگذاری مدارک ناموفق بود');modal('supplierModal',false);alert(r.message+' مدارک بارگذاری شد.')}catch(err){alert(errorText(err.message))}};document.getElementById('supplierProductForm').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.price=Number(d.price);d.minOrder=Number(d.minOrder);d.invoiceAvailable=d.invoiceAvailable==='1';try{await api('/suppliers/products',{method:'POST',body:JSON.stringify(d)});modal('supplierProductModal',false);e.target.reset();alert('محصول ثبت شد و پس از تأیید تأمین‌کننده در فهرست نمایش داده می‌شود.')}catch(err){alert(errorText(err.message))}};
 
-let entryRole=null;
-const entryLabels={fa:{worker:'کارگر',employer:'کارفرما',supplier:'تأمین‌کننده',workerQ:'تخصص اصلی شما چیست؟',employerQ:'چه نیرویی نیاز دارید؟',supplierQ:'در چه زمینه‌ای کالا عرضه می‌کنید؟',hint:'یک گزینه انتخاب کنید تا موارد مرتبط نمایش داده شوند.',continue:'مشاهده موارد مرتبط',browse:'مشاهده همه موارد بدون ثبت‌نام',back:'بازگشت'},dr:{worker:'کارگر',employer:'کارفرما',supplier:'تأمین‌کننده',workerQ:'تخصص اصلی شما چیست؟',employerQ:'به کدام نیروی کار نیاز دارید؟',supplierQ:'در کدام بخش کالا عرضه می‌کنید؟',hint:'یک گزینه انتخاب کنید تا موارد مرتبط نمایش داده شوند.',continue:'دیدن موارد مرتبط',browse:'دیدن همه موارد بدون ثبت‌نام',back:'بازگشت'}};
-function entryText(){const x=entryLabels[lang]||entryLabels.fa;document.querySelector('[data-entry-label="worker"]').textContent=x.worker;document.querySelector('[data-entry-label="employer"]').textContent=x.employer;document.querySelector('[data-entry-label="supplier"]').textContent=x.supplier;document.getElementById('entryQuestion').textContent=entryRole==='worker'?x.workerQ:entryRole==='employer'?x.employerQ:x.supplierQ;document.getElementById('entryHint').textContent=x.hint;document.getElementById('entryContinue').textContent=x.continue;document.getElementById('entryBrowse').textContent=x.browse;document.getElementById('entryBack').textContent=x.back;document.getElementById('entryLang').textContent=lang==='fa'?'دری':'فارسی ایران';}
-function entryFill(){const sel=document.getElementById('entrySpecialty');if(!entryRole)return;let html='';if(entryRole==='supplier'){const cats=supplierCategories||[];html=cats.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(!html)html='<option value="">در حال دریافت دسته‌ها…</option>';}else{html=Object.entries(skillGroups).map(([g,items])=>`<optgroup label="${esc(g)}">${items.map(v=>`<option value="${esc(v)}">${esc(skillLabel(v))}</option>`).join('')}</optgroup>`).join('');}sel.innerHTML=html;}
-function showEntryDetails(role){entryRole=role;entryFill();entryText();document.getElementById('entryStart').hidden=true;document.getElementById('entryDetails').hidden=false;}
-function showPublicSite(){document.getElementById('entryStart').hidden=true;document.getElementById('entryDetails').hidden=true;['siteHeader','siteMain','siteFooter'].forEach(id=>document.getElementById(id).classList.remove('hidden'));}
-document.querySelectorAll('[data-entry-role]').forEach(b=>b.addEventListener('click',()=>showEntryDetails(b.dataset.entryRole)));
-document.getElementById('entryBack').onclick=()=>{document.getElementById('entryDetails').hidden=true;document.getElementById('entryStart').hidden=false;};
-document.getElementById('entryLang').onclick=()=>{lang=lang==='fa'?'dr':'fa';localStorage.setItem('kr_lang',lang);localize();entryText();};
-document.getElementById('entryBrowse').onclick=showPublicSite;
-document.getElementById('entryContinue').onclick=()=>{const value=document.getElementById('entrySpecialty').value;if(!value)return alert('لطفاً یک گزینه انتخاب کنید.');showPublicSite();if(entryRole==='worker'){document.querySelector('[data-view="workers"]').click();document.getElementById('skillFilter').value=value;render();}else if(entryRole==='employer'){document.querySelector('[data-view="jobs"]').click();document.getElementById('skillFilter').value=value;render();}else{document.querySelector('[data-view="suppliers"]').click();document.getElementById('supplierCategory').value=value;loadSuppliers();}};
-localize();entryText();load();initSupplierUI();
-</script></body></html>
+/* ===== انتخاب نقش در صفحه نخست ===== */
+
+function enterRole(role){
+  document.getElementById('roleLanding').classList.add('hidden');
+  document.getElementById('appMain').classList.remove('hidden');
+
+  const views={
+    worker:'workers',
+    employer:'jobs',
+    supplier:'suppliers'
+  };
+
+  const target=views[role];
+
+  document.querySelectorAll('[data-view]').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.view===target);
+  });
+
+  ['workers','jobs','suppliers','dashboard'].forEach(name=>{
+    document.getElementById(name+'View')
+      .classList.toggle('hidden',name!==target);
+  });
+
+  if(role==='worker'){
+    document.getElementById('newWorker').click();
+  }
+
+  if(role==='employer'){
+    document.getElementById('newJob').click();
+  }
+
+  if(role==='supplier'){
+    document.getElementById('supplierRegisterBtn').click();
+  }
+}
+
+document.getElementById('roleWorker').onclick=()=>enterRole('worker');
+document.getElementById('roleEmployer').onclick=()=>enterRole('employer');
+document.getElementById('roleSupplier').onclick=()=>enterRole('supplier');
+/* ===== تکمیل زبان دری افغانستان در راهکار ===== */
+
+Object.assign(T.dr,{
+  tag:'سامانه کاریابی و خدمات محلی',
+  install:'نصب برنامه',
+  login:'ورود / ثبت‌نام',
+  hero:'کار مناسب، فرد مناسب؛<br>در نزدیکی شما.',
+  sub:'خدمات محلی را پیدا کنید، فاصله را بسنجید و با نرخ پیشنهادی خود درخواست کار ثبت کنید.',
+  providers:'خدمات‌دهندگان',
+  find:'یافتن کارگر',
+  jobs:'درخواست‌های کاری',
+  dashboard:'حساب کاربری من',
+  join:'＋ پیوستن به‌عنوان کارگر',
+  post:'＋ ثبت درخواست کار',
+  search:'جست‌وجو: رنگ‌مال، جوشکار، باربری...',
+  allskills:'همه حرفه‌ها',
+  allcities:'همه شهرها',
+  clear:'پاک‌کردن',
+  workers:'کارگران ثبت‌شده',
+  activejobs:'درخواست‌های فعال',
+  serverstatus:'وضعیت اتصال به سرور',
+  joblist:'درخواست‌های ثبت‌شده',
+  myaccount:'حساب کاربری من',
+  editprofile:'تکمیل معلومات کارگر',
+  admin:'مدیریت و بررسی اسناد',
+  adminhint:'برای بررسی اسناد، شکایت‌ها و پرداخت‌ها وارد بخش مدیریت شوید.',
+  notice:'نسخه آزمایشی راهکار: برای فعال‌شدن پیامک و پرداخت واقعی، کلیدهای خدمات‌دهندگان باید در سرور تنظیم شوند.',
+  mobile:'شماره تیلفون',
+  workerrole:'کارگر',
+  authhint:'نخست کود یک‌بارمصرف را به شماره تیلفون خود بفرستید.',
+  workerform:'معلومات کارگر',
+  name:'نام و تخلص',
+  phone:'شماره تماس',
+  nationality:'تابعیت',
+  skill:'حرفه',
+  province:'ولایت',
+  city:'شهر',
+  area:'ناحیه / محل',
+  radius:'محدوده رفت‌وآمد',
+  origin:'محل تقریبی فعالیت',
+  gps:'ثبت موقعیت فعلی من',
+  privacy:'نشانی دقیق خانه به‌صورت عمومی نمایش داده نمی‌شود؛ تنها محدوده فعالیت نشان داده می‌شود.',
+  wage:'مزد پیشنهادی روزانه (تومان)',
+  experience:'پیشینه کاری',
+  idfile:'سند هویتی / اقامتی',
+  skillfile:'سند مهارت',
+  bio:'درباره خودتان',
+  docnotice:'اسناد تنها از راه اتصال مصون به سرور بارگذاری می‌شوند.',
+  save:'ذخیره معلومات',
+  jobform:'ثبت درخواست کار',
+  title:'عنوان کار',
+  address:'نشانی محل انجام کار',
+  pin:'موقعیت GPS (اختیاری)',
+  budget:'نرخ پیشنهادی کارفرما (تومان)',
+  time:'زمان انجام کار',
+  employer:'نام کارفرما',
+  description:'شرح کار',
+  addressprivacy:'نشانی دقیق پس از انتخاب کارگر در اختیار او گذاشته می‌شود.',
+  publish:'ثبت درخواست',
+  bidtitle:'فرستادن نرخ پیشنهادی',
+  offer:'نرخ پیشنهادی شما (تومان)',
+  send:'فرستادن پیشنهاد',
+  noWorkers:'هیچ کارگری پیدا نشد.',
+  noJobs:'تا هنوز هیچ درخواست کاری ثبت نشده است.',
+  outside:'بیرون از محدوده تعیین‌شده',
+  within:'در محدوده فعالیت',
+  distance:'فاصله مستقیم تقریبی',
+  apply:'فرستادن پیشنهاد',
+  chosen:'انتخاب‌شده',
+  pending:'در حال بررسی',
+  verified:'تأییدشده',
+  unverified:'تأییدنشده',
+  gpsFail:'موقعیت‌یابی انجام نشد؛ اجازه مرورگر را بررسی کنید.',
+  secure:'موقعیت‌یابی GPS تنها در HTTPS یا localhost کار می‌کند.',
+  saved:'معلومات ذخیره شد.',
+  outwarn:'این درخواست بیرون از محدوده رفت‌وآمد شماست. آیا با آگاهی از فاصله ادامه می‌دهید؟',
+  emptyaccount:'هنوز وارد حساب نشده‌اید.',
+  logged:'وارد حساب شده‌اید.',
+  nearby:'نزدیک شما',
+  noDistance:'برای محاسبه فاصله، مختصات کافی موجود نیست.',
+  price:'نرخ',
+  perday:'تومان در روز',
+  adminapi:'مدیریت اسناد و کاربران از راه API به حساب مدیر در سرور نیاز دارد.',
+  gpsSaved:'موقعیت ثبت شد',
+  iosInstall:'در آیفون: Safari را باز کنید، Share را بزنید و Add to Home Screen را انتخاب کنید',
+  devVersion:'نسخه آزمایشی',
+  jobformTitle:'ثبت درخواست کار',
+  jstep1:'مرحله ۱ از ۵ · انتخاب حرفه',
+  jstep2:'مرحله ۲ از ۵ · مقدار کار',
+  jstep3:'مرحله ۳ از ۵ · نرخ',
+  jstep4:'مرحله ۴ از ۵ · مسیر و محدوده کار',
+  jstep5:'مرحله ۵ از ۵ · شرایط کارگر موردنیاز',
+  iranian:'ایرانی',
+  afghan:'اتباع افغانستان',
+  otherNationality:'سایر',
+  daily:'روزانه',
+  hourly:'ساعتی',
+  projectBased:'پروژه‌ای',
+  negotiable:'توافقی',
+  fixedPrice:'نرخ ثابت',
+  dailyWage:'مزد روزانه',
+  contactPrivacy:'شماره تماس و نشانی دقیق تنها پس از توافق در دسترس دو طرف قرار می‌گیرد.',
+  portfolioPrivacy:'نمونه‌کارها و پیشینه کاری برای ارزیابی مهارت است.',
+  identityReviewNote:'اسناد شما محرمانه می‌ماند و برای تأیید نهایی توسط مدیریت بررسی می‌شود.',
+  homePrivacy:'نشانی دقیق خانه به‌صورت عمومی نمایش داده نمی‌شود.',
+  foreignOfficeNote:'اتباع باید برای تطبیق اصل اسناد و تأیید هویت حضوری به دفتر راهکار مراجعه کنند.',
+  foreignOfficeAfterSubmit:'اسناد ثبت شد. برای تطبیق اصل اسناد و تأیید نهایی باید حضوری به دفتر راهکار مراجعه کنید.',
+  officeVisitConfirm:'آیا این کارگر تبعه حضوری به دفتر مراجعه کرده و اصل اسنادش بررسی شده است؟',
+  iranianAndForeign:'ایرانی و اتباع دارای مجوز',
+  onlyIranian:'فقط ایرانی',
+  workerformTitle:'ساخت پروفایل کارگر',
+  wstep1:'مرحله ۱ از ۶ · انتخاب حرفه',
+  wstep2:'مرحله ۲ از ۶ · پیشینه و توان کاری',
+  wstep3:'مرحله ۳ از ۶ · مزد',
+  wstep4:'مرحله ۴ از ۶ · محدوده فعالیت',
+  wstep5:'مرحله ۵ از ۶ · رزومه و اسناد کاری',
+  wstep6:'مرحله ۶ از ۶ · تابعیت و تأیید هویت',
+  primaryProfession:'حرفه اصلی شما',
+  otherSkills:'مهارت‌های دیگر',
+  otherSkillsHint:'برای نمونه گچ‌کاری، کاشی‌کاری یا نصب کناف...',
+  capacityAmount:'مقدار کاری که توان انجام آن را دارید',
+  unit:'واحد',
+  wageAmount:'مزد پیشنهادی (تومان)',
+  wageType:'نوع مزد',
+  workAmount:'مقدار کار',
+  pricingMethod:'روش تعیین نرخ',
+  neededProfession:'به چه کارگری نیاز دارید؟',
+  shortJobTitle:'عنوان کوتاه کار',
+  shortJobHint:'برای نمونه رنگ‌مالی خانه',
+  startTime:'زمان آغاز / انجام کار',
+  extraDetails:'توضیحات بیشتر',
+  workAddress:'نشانی یا محدوده محل کار',
+  areaRadius:'محدوده پیرامون نقطه (کیلومتر)',
+  mapLocation:'انتخاب موقعیت روی نقشه',
+  eligibleWorkers:'چه کسانی می‌توانند پیشنهاد بفرستند؟',
+  resume:'رزومه یا پیشینه کاری',
+  portfolio:'نمونه‌کار و عکس پروژه‌ها',
+  previousEmployer:'شماره تماس کارفرمای پیشین',
+  personalPhoto:'عکس پرسنلی',
+  documentConsent:'تأیید می‌کنم اسناد از خودم است و معلومات درست می‌باشد.',
+  previousStep:'مرحله پیش',
+  nextStep:'مرحله بعد',
+  submitProfile:'ثبت معلومات',
+  publishJob:'ثبت و نشر درخواست کار',
+  chooseMap:'انتخاب روی نقشه'
+});
+
+/* اصطلاحات حرفه‌ای دری افغانستان */
+const rahkarDariSkills={
+'کارگر ساده':'کارگر ساده',
+'کمک‌کار ساختمانی':'کمک‌کار ساختمانی',
+'سرکارگر':'سرگروه کار',
+'اکیپ اجرایی':'گروه اجرایی',
+'خاک‌برداری':'خاک‌برداری',
+'گودبرداری':'گودبرداری',
+'تخریب ساختمان':'تخریب ساختمان',
+'حمل نخاله':'انتقال نخاله',
+'زیرسازی':'آماده‌سازی زمین',
+'آرماتوربندی':'آرماتوربندی',
+'قالب‌بندی':'قالب‌بندی',
+'بتن‌ریزی':'کانکریت‌ریزی',
+'اسکلت فلزی':'سازه فلزی',
+'جوشکاری':'جوشکاری',
+'بنایی':'بنایی',
+'دیوارچینی':'دیوارچینی',
+'بلوک‌چینی':'بلوک‌چینی',
+'سقف تیرچه‌بلوک':'سقف تیرچه‌بلوک',
+'سیمان‌کاری':'سیمان‌کاری',
+'گچ‌کاری':'گچ‌کاری',
+'کاشی‌کاری':'کاشی‌کاری',
+'سرامیک‌کاری':'سرامیک‌کاری',
+'سنگ‌کاری':'سنگ‌کاری',
+'نقاشی ساختمان':'رنگ‌مالی ساختمان',
+'سنگ‌نمای ساختمان':'سنگ‌کاری نما',
+'آجرنما':'آجرنما',
+'داربست‌بندی':'نصب داربست',
+'راپل‌کاری':'کار در ارتفاع با طناب',
+'ایزوگام':'عایق‌کاری ایزوگام',
+'قیرگونی':'قیرگونی',
+'لوله‌کشی':'نلدوانی',
+'برق‌کاری':'برق‌کاری',
+'گازکشی':'لوله‌کشی گاز',
+'تهویه و کولر':'تهویه و کولر',
+'نصب آسانسور':'نصب آسانسور',
+'کناف‌کاری':'کناف‌کاری',
+'سقف کاذب':'سقف کاذب',
+'کابینت‌سازی':'ساخت کابینت',
+'نجاری':'نجاری',
+'در و پنجره':'دروازه و کلکین',
+'کف‌پوش':'کف‌پوش',
+'باربری':'باربری',
+'نظافت':'پاک‌کاری',
+'تعمیرات لوازم':'ترمیم وسایل',
+'باغبانی':'باغبانی',
+'آشپزی':'آشپزی'
+};
+
+const rahkarDariGroups={
+'نیروی انسانی و اکیپ':'نیروی انسانی و گروه کاری',
+'عمران و عملیات خاکی':'کارهای عمرانی و خاک‌برداری',
+'اسکلت و سازه':'اسکلت و سازه',
+'سفت‌کاری':'کارهای سفت‌کاری',
+'نازک‌کاری':'کارهای نازک‌کاری',
+'نما و عایق‌کاری':'نمای ساختمان و عایق‌کاری',
+'تأسیسات ساختمان':'تأسیسات ساختمان',
+'تکمیل و دکوراسیون':'تکمیل و دکوراسیون',
+'خدمات دیگر':'خدمات دیگر'
+};
+
+const rahkarDariUnits={
+'نفر':'نفر','روز':'روز','ساعت':'ساعت','نفر-روز':'نفر-روز',
+'ماه':'ماه','اکیپ':'گروه کاری','پروژه':'پروژه',
+'مترمکعب':'متر مکعب','مترمربع':'متر مربع',
+'سرویس':'سرویس','تن':'تُن','کیلوگرم':'کیلوگرام',
+'مترطول':'متر طول','نقطه':'نقطه','واحد':'واحد',
+'دستگاه':'دستگاه','طبقه':'طبقه','رول':'رول',
+'قطعه':'قطعه','عدد':'عدد','وعده':'وعده','توافقی':'توافقی'
+};
+
+const rahkarDariPhrases={
+'تأمین‌کننده':'عرضه‌کننده',
+'تأمین‌کنندگان':'عرضه‌کنندگان',
+'مصالح ساختمانی':'مواد ساختمانی',
+'سیمان':'سمنت',
+'میلگرد':'سیخ گول',
+'آجر':'خشت',
+'شن و ماسه':'ریگ و جغل',
+'لوله و اتصالات':'نل و اتصالات',
+'درب و پنجره':'دروازه و کلکین',
+'دیگر':'سایر',
+'برای شروع، نقش خود را انتخاب کنید':'برای آغاز، نقش خود را انتخاب کنید',
+'موقعیت من':'موقعیت فعلی من',
+'انتخاب روی نقشه':'انتخاب موقعیت روی نقشه',
+'پیام‌رسانی':'پیام‌فرستی',
+'تکمیل سفارش':'تکمیل درخواست',
+'ثبت امتیاز':'ثبت ارزیابی',
+'افزودن به مقایسه':'افزودن برای مقایسه',
+'مقایسه پیشنهادها':'مقایسه نرخ‌ها',
+'محصولی با این مشخصات پیدا نشد.':'هیچ کالایی با این مشخصات پیدا نشد.',
+'اصالت کالا تأییدشده':'اصالت کالا تأیید شده',
+'اصالت کالا تأییدنشده':'اصالت کالا تأیید نشده',
+'در انتظار بررسی':'در حال بررسی',
+'موجودی محدود':'موجودی کم',
+'استعلام قیمت':'درخواست نرخ',
+'بدون برند':'بدون نشان تجارتی',
+'آخرین بروزرسانی قیمت':'آخرین به‌روزرسانی نرخ',
+'فاکتور قابل ارائه':'ارائه فاکتور ممکن است',
+'بدون تضمین فاکتور':'بدون تضمین فاکتور',
+'پاک‌کردن مقایسه':'پاک‌کردن مقایسه',
+'همه دسته‌ها':'همه بخش‌ها',
+'انتخاب دسته':'انتخاب بخش',
+'دریافت فهرست تأمین‌کنندگان ناموفق بود. اتصال سرور را بررسی کنید.':'گرفتن فهرست عرضه‌کنندگان انجام نشد. اتصال سرور را بررسی کنید.',
+'ناموجود':'موجود نیست',
+'موجود':'موجود',
+'تحویل':'تحویل',
+'حداقل سفارش':'حداقل مقدار سفارش',
+'امتیاز':'ارزیابی',
+'ثبت شکایت':'ثبت شکایت',
+'ثبت سفارش':'ثبت درخواست',
+'پیدا کردن نیرو':'یافتن کارگر',
+'درخواست‌های کار':'درخواست‌های کاری'
+};
+
+const rahkarDariForward={
+...rahkarDariSkills,
+...rahkarDariGroups,
+...rahkarDariUnits,
+...rahkarDariPhrases
+};
+
+const rahkarDariReverse=Object.fromEntries(
+  Object.entries(rahkarDariForward).map(([fa,dr])=>[dr,fa])
+);
+
+Object.keys(T.dr).forEach(k=>{
+  if(T.dr[k]&&T.fa[k]&&T.dr[k]!==T.fa[k]){
+    rahkarDariReverse[T.dr[k]]=T.fa[k];
+  }
+});
+
+const rahkarDariPartial={
+  'امتیاز ':'ارزیابی ',
+  'اصالت تأمین‌کننده:':'اصالت عرضه‌کننده:',
+  'هویت و کسب‌وکار تأییدشده':'هویت و تجارت تأییدشده',
+  'آخرین بروزرسانی قیمت:':'آخرین به‌روزرسانی نرخ:',
+  'شعاع ':'محدوده '
+};
+
+const rahkarDariPartialReverse=Object.fromEntries(
+  Object.entries(rahkarDariPartial).map(([fa,dr])=>[dr,fa])
+);
+
+function rahkarDariTranslateTree(root=document.body){
+  if(!root)return;
+
+  const map=lang==='dr'?rahkarDariForward:rahkarDariReverse;
+  const partial=lang==='dr'?rahkarDariPartial:rahkarDariPartialReverse;
+
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let node;
+
+  while((node=walker.nextNode())){
+    const p=node.parentElement;
+    if(!p||/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/i.test(p.tagName))continue;
+
+    const raw=node.nodeValue;
+    const trimmed=raw.trim();
+    if(!trimmed)continue;
+
+    let translated=map[trimmed];
+
+    if(translated){
+      node.nodeValue=raw.replace(trimmed,translated);
+    }else if(p.closest('#supplierResults,#supplierCompare,#jobCards,#workerCards')){
+      let value=node.nodeValue;
+      for(const [from,to] of Object.entries(partial)){
+        value=value.split(from).join(to);
+      }
+      node.nodeValue=value;
+    }
+  }
+
+  root.querySelectorAll('option').forEach(o=>{
+    const v=o.value;
+    const txt=o.textContent.trim();
+
+    if(lang==='dr'){
+      if(rahkarDariSkills[v])o.textContent=rahkarDariSkills[v];
+      else if(rahkarDariUnits[v])o.textContent=rahkarDariUnits[v];
+      else if(rahkarDariPhrases[txt])o.textContent=rahkarDariPhrases[txt];
+    }
+  });
+
+  root.querySelectorAll('optgroup[label]').forEach(g=>{
+    if(lang==='dr'){
+      g.label=rahkarDariGroups[g.label]||g.label;
+    }else{
+      g.label=rahkarDariReverse[g.label]||g.label;
+    }
+  });
+}
+
+/* هماهنگ‌سازی ترجمه با بازسازی بخش‌های سایت */
+const rahkarOriginalLocalize=localize;
+
+localize=function(...args){
+  const result=rahkarOriginalLocalize.apply(this,args);
+  document.documentElement.lang=lang==='dr'?'prs-AF':'fa-IR';
+  document.documentElement.dir='rtl';
+  document.documentElement.dataset.locale=lang==='dr'?'fa-AF':'fa-IR';
+  rahkarDariTranslateTree();
+  return result;
+};
+
+const rahkarOriginalRender=render;
+
+render=function(...args){
+  const result=rahkarOriginalRender.apply(this,args);
+  rahkarDariTranslateTree();
+  return result;
+};
+
+const rahkarOriginalSyncWorkUnits=syncWorkUnits;
+
+syncWorkUnits=function(...args){
+  const result=rahkarOriginalSyncWorkUnits.apply(this,args);
+  rahkarDariTranslateTree();
+  return result;
+};
+
+const rahkarOriginalLoadSuppliers=loadSuppliers;
+
+loadSuppliers=async function(...args){
+  const result=await rahkarOriginalLoadSuppliers.apply(this,args);
+  rahkarDariTranslateTree();
+  return result;
+};
+
+const rahkarOriginalAlert=window.alert.bind(window);
+
+window.alert=function(message){
+  if(lang==='dr'&&typeof message==='string'){
+    message=rahkarDariPhrases[message]||message;
+  }
+  return rahkarOriginalAlert(message);
+};
+
+const rahkarOriginalConfirm=window.confirm.bind(window);
+
+window.confirm=function(message){
+  if(lang==='dr'&&typeof message==='string'){
+    message=rahkarDariPhrases[message]||message;
+  }
+  return rahkarOriginalConfirm(message);
+};
+
+/* ===== پایان تکمیل زبان دری ===== */
+  /* ===== RAHKAR COMPLETE DARI UI PATCH ===== */
+
+const RAHKAR_DARI = {
+  'تأمین‌کننده':'عرضه‌کننده',
+  'تأمین‌کنندگان':'عرضه‌کنندگان',
+  'ثبت‌نام تأمین‌کننده':'ثبت‌نام عرضه‌کننده',
+  'ثبت محصول / قیمت':'ثبت کالا / نرخ',
+  'بازار تأمین مصالح و تجهیزات':'بازار عرضه مواد ساختمانی و تجهیزات',
+  'مقایسه قیمت':'مقایسه نرخ',
+  'قیمت':'نرخ',
+  'قیمت واحد':'نرخ هر واحد',
+  'قیمت پیشنهادی':'نرخ پیشنهادی',
+  'همه دسته‌ها':'همه بخش‌ها',
+  'دسته کالا':'بخش کالا',
+  'نوع کسب‌وکار':'نوع فعالیت',
+  'نام و نام خانوادگی':'نام و تخلص',
+  'شماره موبایل':'شماره تیلفون',
+  'شماره موبایل':'شماره تیلفون',
+  'شماره تماس':'شماره تماس',
+  'نشانی محل فعالیت':'آدرس محل فعالیت',
+  'مدرک هویتی':'سند هویتی',
+  'مدرک ثبت کسب‌وکار':'سند ثبت کسب‌وکار',
+  'مدرک نمایندگی':'سند نمایندگی',
+  'مدارک':'اسناد',
+  'مدرک':'سند',
+  'اطلاعات':'معلومات',
+  'اطلاعات تماس':'معلومات تماس',
+  'اطلاعات سفارش':'معلومات درخواست',
+  'اطلاعات تکمیلی':'معلومات بیشتر',
+  'ارسال برای بررسی':'فرستادن برای بررسی',
+  'ثبت کالا و قیمت':'ثبت کالا و نرخ',
+  'قیمت واحد (تومان)':'نرخ هر واحد (تومان)',
+  'حداقل سفارش':'حداقل مقدار سفارش',
+  'وضعیت موجودی':'وضعیت موجودی',
+  'موجودی محدود':'موجودی کم',
+  'ناموجود':'موجود نیست',
+  'استعلام قیمت':'درخواست نرخ',
+  'زمان تحویل (روز)':'مدت تحویل (روز)',
+  'مبدأ / کشور سازنده':'مبدأ / کشور تولیدکننده',
+  'شماره استاندارد':'شماره معیار',
+  'شماره بچ / سری ساخت':'شماره سری ساخت',
+  'هزینه و شرایط حمل':'هزینه و شرایط انتقال',
+  'تأییدنشده':'تأیید نشده',
+  'تأییدشده':'تأیید شده',
+  'اصالت تأمین‌کننده':'اعتبار عرضه‌کننده',
+  'هویت و کسب‌وکار':'هویت و فعالیت تجاری',
+  'افزودن به مقایسه':'افزودن برای مقایسه',
+  'مقایسه پیشنهادها':'مقایسه نرخ‌ها',
+  'محصولی با این مشخصات پیدا نشد.':'کالایی با این مشخصات پیدا نشد.',
+  'دریافت فهرست تأمین‌کنندگان ناموفق بود.':'گرفتن فهرست عرضه‌کنندگان انجام نشد.',
+  'برای مشاهده اطلاعات وارد شوید.':'برای دیدن معلومات وارد حساب شوید.',
+  'ورود به پنل مدیریت':'ورود به بخش مدیریت',
+  'کد یک‌بارمصرف پیامکی':'رمز یک‌بارمصرف پیامکی',
+  'ارسال کد پیامکی':'فرستادن رمز پیامکی',
+  'بازگشت':'برگشت',
+  'مشاهده موارد مرتبط':'دیدن موارد مرتبط',
+  'مشاهده همه موارد بدون ثبت‌نام':'دیدن همه موارد بدون ثبت‌نام',
+  'تخصص شما چیست؟':'حرفه شما چیست؟',
+  'برای انتخاب، روی نقشه ضربه بزنید.':'برای انتخاب، روی نقشه لمس کنید.',
+  'مسیریابی از موقعیت من':'مسیریابی از موقعیت فعلی من',
+  'ثبت این موقعیت':'ثبت این موقعیت',
+  'آخرین بروزرسانی قیمت':'آخرین به‌روزرسانی نرخ',
+  'بدون تضمین فاکتور':'بدون تضمین فاکتور',
+  'فاکتور قابل ارائه':'امکان ارائه فاکتور',
+  'مترمربع':'متر مربع',
+  'مترطول':'متر طول',
+  'گروه کاری':'گروه کاری',
+  'نقاشی ساختمان':'رنگ‌مالی ساختمان',
+  'لوله‌کشی':'نلدوانی',
+  'نظافت':'پاک‌کاری',
+  'تعمیرات لوازم':'ترمیم وسایل',
+  'بلوک‌چینی':'بلاک‌چینی',
+  'سیمان‌کاری':'سمنت‌کاری',
+  'بتن‌ریزی':'کانکریت‌ریزی',
+  'در و پنجره':'دروازه و کلکین',
+  'حمل نخاله':'انتقال نخاله',
+  'باربری':'باربری',
+  'میلگرد':'سیخ گول',
+  'آجر':'خشت',
+  'شن و ماسه':'ریگ و جغل',
+  'مصالح':'مواد ساختمانی',
+  'تومان':'تومان'
+};
+
+/* ترجمه تخصص‌ها؛ مقدار اصلی مهارت‌ها تغییر نمی‌کند */
+const RAHKAR_SKILLS_DARI = {
+  'کمک‌کار ساختمانی':'کمک‌کار ساختمانی',
+  'اکیپ اجرایی':'گروه اجرایی',
+  'خاک‌برداری':'خاک‌برداری',
+  'گودبرداری':'گودبرداری',
+  'تخریب ساختمان':'تخریب ساختمان',
+  'حمل نخاله':'انتقال نخاله',
+  'آرماتوربندی':'سیخ‌گول‌بندی',
+  'بتن‌ریزی':'کانکریت‌ریزی',
+  'بلوک‌چینی':'بلاک‌چینی',
+  'سیمان‌کاری':'سمنت‌کاری',
+  'نقاشی ساختمان':'رنگ‌مالی ساختمان',
+  'لوله‌کشی':'نلدوانی',
+  'نظافت':'پاک‌کاری',
+  'تعمیرات لوازم':'ترمیم وسایل',
+  'در و پنجره':'دروازه و کلکین',
+  'سنگ‌نمای ساختمان':'سنگ‌کاری نما',
+  'ایزوگام':'عایق‌کاری بام',
+  'قیرگونی':'قیراندودکاری'
+};
+
+Object.keys(RAHKAR_SKILLS_DARI).forEach(fa=>{
+  const i=skills.indexOf(fa);
+  if(i>=0) skillsDr[i]=RAHKAR_SKILLS_DARI[fa];
+});
+
+/* ترجمه گروه‌های تخصصی */
+const RAHKAR_GROUPS_DARI = {
+  'نیروی انسانی و اکیپ':'نیروی انسانی و گروه کاری',
+  'خدمات دیگر':'خدمات دیگر',
+  'تأسیسات ساختمان':'تأسیسات ساختمان',
+  'تکمیل و دکوراسیون':'تکمیل و دکوراسیون'
+};
+
+const RAHKAR_TEXT_KEYS = Object.keys(RAHKAR_DARI)
+  .sort((a,b)=>b.length-a.length);
+
+function rahkarDariText(value){
+  if(lang!=='dr') return value;
+
+  let result=value;
+
+  for(const fa of RAHKAR_TEXT_KEYS){
+    result=result.split(fa).join(RAHKAR_DARI[fa]);
+  }
+
+  return result;
+}
+
+/* متن اصلی هر عنصر نگهداری می‌شود تا برگشت به فارسی دقیق باشد */
+const rahkarOriginalText=new WeakMap();
+const rahkarOriginalAttrs=new WeakMap();
+
+function rahkarTranslateNode(node){
+  if(node.nodeType===3){
+    const parent=node.parentElement;
+    if(!parent) return;
+
+    if(parent.closest(
+      'script,style,textarea,[contenteditable="true"],[data-t],#map'
+    )) return;
+
+    if(!rahkarOriginalText.has(node)){
+      rahkarOriginalText.set(node,node.nodeValue);
+    }
+
+    const original=rahkarOriginalText.get(node);
+    const translated=rahkarDariText(original);
+
+    if(node.nodeValue!==translated){
+      node.nodeValue=translated;
+    }
+
+    return;
+  }
+
+  if(node.nodeType!==1) return;
+
+  if(node.matches('[data-t]')) return;
+
+  let saved=rahkarOriginalAttrs.get(node);
+
+  if(!saved){
+    saved={};
+    rahkarOriginalAttrs.set(node,saved);
+  }
+
+  ['placeholder','title','aria-label','label'].forEach(attr=>{
+    if(!node.hasAttribute(attr)) return;
+    if(node.hasAttribute('data-ph') && attr==='placeholder') return;
+
+    if(!(attr in saved)){
+      saved[attr]=node.getAttribute(attr);
+    }
+
+    const original=saved[attr];
+    const translated=rahkarDariText(original);
+
+    if(node.getAttribute(attr)!==translated){
+      node.setAttribute(attr,translated);
+    }
+  });
+
+  const walker=document.createTreeWalker(
+    node,
+    NodeFilter.SHOW_TEXT
+  );
+
+  let textNode;
+
+  while(textNode=walker.nextNode()){
+    rahkarTranslateNode(textNode);
+  }
+}
+
+function rahkarTranslatePage(){
+  rahkarTranslateNode(document.body);
+}
+
+/* اجرای ترجمه پس از هر بار تغییر زبان */
+const rahkarOldLocalize=localize;
+
+localize=function(){
+  rahkarOldLocalize();
+  rahkarTranslatePage();
+};
+
+/* ترجمه متن‌هایی که بعداً با JavaScript ساخته می‌شوند */
+const rahkarObserver=new MutationObserver(records=>{
+  for(const record of records){
+    record.addedNodes.forEach(node=>{
+      if(node.nodeType===1 || node.nodeType===3){
+        rahkarTranslateNode(node);
+      }
+    });
+  }
+});
+
+rahkarObserver.observe(document.body,{
+  childList:true,
+  subtree:true
+});
+
+/* اصلاح چند عبارت ثابت در فرهنگ دری */
+Object.assign(T.dr,{
+  adminhint:'برای بررسی اسناد، شکایت‌ها و پرداخت‌ها وارد بخش مدیریت شوید.',
+  authhint:'نخست رمز یک‌بارمصرف را به شماره خود بفرستید.',
+  adminapi:'برای مدیریت اسناد، شکایت‌ها و پرداخت‌ها از بخش مدیریت استفاده کنید.',
+  notice:'نسخه آزمایشی راهکار: برای فعال‌شدن پیامک و پرداخت واقعی، کلیدهای خدمات‌دهندگان باید در سرور تنظیم شوند.',
+  providers:'خدمات‌دهندگان',
+  mobile:'شماره تیلفون',
+  province:'ولایت',
+  save:'ذخیره معلومات',
+  jobform:'ثبت درخواست کار',
+  workerform:'معلومات کارگر'
+});
+
+/* ===== END RAHKAR DARI PATCH ===== */
+localize();load();initSupplierUI();
+</script>
+</body>
+</html>
