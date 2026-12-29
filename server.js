@@ -1,6 +1,7 @@
 'use strict';
 const express=require('express'),helmet=require('helmet'),rateLimit=require('express-rate-limit'),Database=require('better-sqlite3'),path=require('path'),fs=require('fs'),crypto=require('crypto'),multer=require('multer');
 const app=express();
+app.set('trust proxy', 1);
 const db=new Database(process.env.DB_FILE||path.join(__dirname,'karrah.sqlite'));
 db.pragma('foreign_keys = ON'); db.pragma('journal_mode = WAL');
 const schemaCandidates=[path.join(__dirname,'server','schema.sql'),path.join(__dirname,'schema.sql')];
